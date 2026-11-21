@@ -122,7 +122,7 @@
                     <path d="M78 22L86 31L79 34L73 28L78 22Z" fill="#0d1117"/>
                 </svg>
                 <h1 class="font-display font-black italic text-2xl tracking-wider text-white">
-                    CROSS<span class="text-brand-lime">PORT</span>
+                    CROSS<span class="text-brand-lime">SPORT</span>
                 </h1>
                 <div class="flex items-center gap-2 text-xs tracking-[0.25em] text-brand-muted uppercase mt-0.5">
                     <span class="w-6 h-[1px] bg-brand-border"></span>
@@ -211,6 +211,15 @@
                     </div>
                 </div>
 
+                <div>
+                    <label class="block text-xs font-medium text-brand-muted mb-1">OIB</label>
+                    <div class="relative">
+                        <i data-lucide="hash" class="w-4 h-4 text-brand-muted absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="reg-oib" maxlength="11" pattern="[0-9]{11}" placeholder="11 znamenki OIB-a" required
+                               class="w-full bg-[#0d1117] border border-brand-border rounded-xl py-2.5 pl-10 pr-4 text-sm text-white focus:outline-none focus:border-brand-lime transition">
+                    </div>
+                </div>
+
                 <div id="register-success" class="hidden bg-brand-lime/15 border border-brand-lime/40 text-brand-lime text-xs rounded-xl p-3 text-center">
                     Zahtjev za registraciju je poslan! Vaš račun čeka odobrenje administratora (Pending).
                 </div>
@@ -249,7 +258,7 @@
                             <path d="M78 22L86 31L79 34L73 28L78 22Z" fill="#11161d"/>
                         </svg>
                         <span class="font-display font-black italic text-xl tracking-wider text-white leading-none mt-1">
-                            CROSS<span class="text-brand-lime">PORT</span>
+                            CROSS<span class="text-brand-lime">SPORT</span>
                         </span>
                         <div class="flex items-center gap-1.5 text-[10px] tracking-[0.28em] text-gray-300 uppercase mt-1">
                             <span class="w-5 h-[1px] bg-gray-500"></span>
@@ -344,7 +353,7 @@
                     <button onclick="toggleMobileSidebar()" class="p-2 rounded-xl bg-brand-card border border-brand-border text-white">
                         <i data-lucide="menu" class="w-5 h-5"></i>
                     </button>
-                    <span class="font-display font-black italic text-base text-white">CROSS<span class="text-brand-lime">PORT</span></span>
+                    <span class="font-display font-black italic text-base text-white">CROSS<span class="text-brand-lime">SPORT</span></span>
                 </div>
 
                 <!-- Gornji tabovi za brzu navigaciju (Desktop) -->
@@ -422,7 +431,7 @@
 
                         <div class="relative z-10 p-6 sm:p-9 max-w-xl">
                             <h1 class="font-display font-black italic text-4xl sm:text-5xl tracking-tight leading-[0.95] text-white">
-                                Crossport<br>
+                                Cross<span class="text-brand-lime">Sport</span><br>
                                 <span class="text-brand-lime">Delnice</span>
                             </h1>
                             <p class="text-gray-300 text-sm sm:text-base mt-3.5 leading-relaxed">
@@ -663,61 +672,6 @@
                         </div>
                     </div>
 
-                    <!-- DONJI RED: SLJEDEĆE ZA TEBE | TVOJI CILJEVI | OBAVIJESTI -->
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                        
-                        <!-- Sljedeće za tebe (4 stupca) -->
-                        <div class="lg:col-span-4 bg-brand-card border border-brand-border rounded-2xl p-5 flex flex-col justify-between">
-                            <div class="flex items-center gap-2 mb-3.5">
-                                <i data-lucide="calendar-check" class="w-4 h-4 text-gray-300"></i>
-                                <h2 class="font-semibold text-white text-base">Sljedeće za tebe</h2>
-                            </div>
-
-                            <div class="flex items-center gap-4">
-                                <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=400&q=80"
-                                     onerror="this.src='https://placehold.co/200x150/242e3b/b8f227?text=Mobilnost'"
-                                     alt="Mobilnost i oporavak" class="w-28 h-24 rounded-xl object-cover shrink-0 border border-brand-border">
-                                <div class="flex-1 min-w-0">
-                                    <h3 class="font-bold text-white text-sm truncate">Mobilnost & Oporavak</h3>
-                                    <p class="text-xs text-brand-muted mt-1">Pet, 20. stu • 18:30</p>
-                                    <button id="next-for-you-btn" onclick="toggleNextForYou()" 
-                                            class="mt-3 w-full bg-brand-lime hover:bg-brand-limeHover text-black font-bold text-xs py-2 px-4 rounded-xl transition cursor-pointer">
-                                        Rezerviraj
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Tvoji ciljevi (4 stupca) -->
-                        <div class="lg:col-span-4 bg-brand-card border border-brand-border rounded-2xl p-5 flex flex-col justify-between">
-                            <div>
-                                <div class="flex items-center gap-2 mb-3.5">
-                                    <i data-lucide="target" class="w-4 h-4 text-gray-300"></i>
-                                    <h2 class="font-semibold text-white text-base">Tvoji ciljevi</h2>
-                                </div>
-
-                                <div id="goals-list" class="space-y-2.5">
-                                    <!-- Dinamički ciljevi iz JS-a -->
-                                </div>
-                            </div>
-
-                            <!-- Progress bar 1/3 -->
-                            <div class="mt-4 pt-2 flex items-center gap-3">
-                                <div class="flex-1 h-2 bg-brand-dark rounded-full overflow-hidden">
-                                    <div id="goals-progress-bar" class="h-full bg-brand-lime rounded-full transition-all duration-300" style="width: 33.33%"></div>
-                                </div>
-                                <span id="goals-counter" class="text-xs font-semibold text-gray-300">1 / 3</span>
-                            </div>
-                        </div>
-
-                        <!-- Obavijesti (4 stupca) -->
-                        <div class="lg:col-span-4 bg-brand-card border border-brand-border rounded-2xl p-5 flex flex-col justify-between">
-                            <div>
-                                <div class="flex items-center justify-between mb-3.5">
-                                    <div class="flex items-center gap-2">
-                                        <i data-lucide="megaphone" class="w-4 h-4 text-gray-300"></i>
-                                        <h2 class="font-semibold text-white text-base">Obavijesti</h2>
-                                    </div>
                     <!-- DONJI RED: SLJEDEĆE ZA TEBE | TVOJI CILJEVI -->
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
                         
@@ -916,12 +870,12 @@
                 <section id="view-clanstvo" class="hidden space-y-6 animate-fade-in">
                     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                         <!-- Trenutna članska iskaznica -->
-                        <div onclick="openAccreditationModal()" title="Klikni za prikaz QR akreditacije"
+                        <div id="membership-card-box" onclick="openAccreditationModal()" title="Klikni za prikaz QR akreditacije"
                              class="lg:col-span-1 bg-gradient-to-br from-[#1b2430] to-[#0f141b] border border-brand-lime/40 hover:border-brand-lime rounded-3xl p-6 flex flex-col justify-between shadow-xl cursor-pointer transition group">
                             <div>
                                 <div class="flex items-center justify-between">
-                                    <span class="px-3 py-1 rounded-full bg-brand-lime text-black text-xs font-extrabold uppercase">Aktivno</span>
-                                    <span class="font-display font-black italic text-white">CROSS<span class="text-brand-lime">PORT</span></span>
+                                    <span id="membership-card-badge" class="px-3 py-1 rounded-full bg-brand-lime text-black text-xs font-extrabold uppercase">Aktivno</span>
+                                    <span class="font-display font-black italic text-white">CROSS<span class="text-brand-lime">SPORT</span></span>
                                 </div>
                                 <h2 class="text-xl font-bold text-white mt-6">Unlimited CrossFit & Gym</h2>
                                 <p class="text-xs text-brand-muted mt-1">Neograničeni grupni treninzi + Open Gym</p>
@@ -929,12 +883,12 @@
 
                             <div class="my-6 p-4 rounded-2xl bg-brand-dark/80 border border-brand-border group-hover:border-brand-lime/50 flex items-center justify-between transition">
                                 <div>
-                                    <div class="text-[11px] text-brand-muted">Član • <span class="text-brand-lime font-semibold">ID: M-101</span></div>
+                                    <div class="text-[11px] text-brand-muted">Član • <span id="card-member-id" class="text-brand-lime font-semibold">ID: M-101</span></div>
                                     <div class="font-bold text-white text-sm" id="card-member-name">Sven Maričić</div>
-                                    <div class="text-[11px] text-brand-lime mt-1">Vrijedi do: 15.12.2026.</div>
+                                    <div id="card-member-expiry" class="text-[11px] text-brand-lime mt-1">Vrijedi do: 15.12.2026.</div>
                                 </div>
                                 <div class="flex flex-col items-center">
-                                    <i data-lucide="qr-code" class="w-12 h-12 text-brand-lime group-hover:scale-105 transition"></i>
+                                    <i id="card-member-qr-icon" data-lucide="qr-code" class="w-12 h-12 text-brand-lime group-hover:scale-105 transition"></i>
                                     <span class="text-[9px] text-brand-muted mt-1">Otvori QR</span>
                                 </div>
                             </div>
@@ -1071,7 +1025,7 @@
                     <div class="bg-brand-card border border-brand-border p-6 sm:p-8 rounded-3xl">
                         <div class="max-w-4xl">
                             <span class="text-xs font-bold uppercase tracking-widest text-brand-lime">Srce Gorskog kotara</span>
-                            <h1 class="text-3xl font-display font-black italic text-white mt-1">CROSSPORT DELNICE</h1>
+                            <h1 class="text-3xl font-display font-black italic text-white mt-1">CROSSSPORT DELNICE</h1>
                             <p class="text-sm text-gray-300 mt-4 leading-relaxed">
                                 Crossport Delnice je moderno opremljen trening centar stvoren za sve zaljubljenike u snagu, kondiciju i aktivan planinski život. Naš prostor podijeljen je u dvije vrhunski opremljene dvorane (Dvorana A za funkcionalni trening i CrossFit te Dvorana B za snagu i mobilnost).
                             </p>
@@ -1165,36 +1119,47 @@
                         </div>
 
                         <div class="flex flex-wrap items-center gap-3">
-                            <button onclick="openMessageModal('Svi članovi (Grupna poruka / Obavijest)')" 
-                                    class="bg-brand-dark hover:bg-brand-cardHover text-white border border-brand-border font-semibold text-xs px-4 py-3 rounded-xl flex items-center gap-2 transition cursor-pointer">
-                                <i data-lucide="megaphone" class="w-4 h-4 text-brand-lime"></i>
-                                <span>Poruka svima</span>
-                            </button>
-                            <button onclick="toggleAddMemberModal(true)" 
-                                    class="bg-brand-dark hover:bg-brand-cardHover text-white border border-brand-border font-semibold text-xs px-4 py-3 rounded-xl flex items-center gap-2 transition cursor-pointer">
-                                <i data-lucide="user-plus" class="w-4 h-4 text-brand-lime"></i>
-                                <span>Novi član</span>
-                            </button>
                             <button onclick="exportMembersCSV()" 
                                     class="bg-brand-dark hover:bg-brand-cardHover text-white border border-brand-border font-semibold text-xs px-4 py-3 rounded-xl flex items-center gap-2 transition cursor-pointer">
                                 <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-400"></i>
                                 <span>CSV / Excel</span>
                             </button>
-                            <button onclick="exportFullBackup()" 
-                                    class="bg-brand-dark hover:bg-brand-cardHover text-white border border-brand-border font-semibold text-xs px-4 py-3 rounded-xl flex items-center gap-2 transition cursor-pointer" title="Preuzmi potpuni backup svih podataka aplikacije (članovi, evidencije, raspored, poruke)">
-                                <i data-lucide="database-backup" class="w-4 h-4 text-sky-400"></i>
-                                <span>Full Backup</span>
-                            </button>
-                            <label class="bg-brand-dark hover:bg-brand-cardHover text-white border border-brand-border font-semibold text-xs px-4 py-3 rounded-xl flex items-center gap-2 transition cursor-pointer" title="Vrati podatke iz backup JSON datoteke">
-                                <i data-lucide="upload" class="w-4 h-4 text-amber-400"></i>
-                                <span>Vrati Backup</span>
-                                <input type="file" id="restore-backup-input" accept=".json" onchange="importFullBackup(event)" class="hidden">
-                            </label>
-                            <button onclick="exportMembersPDF()" 
+                            <button onclick="openPdfOptionsModal()" 
                                     class="bg-brand-lime hover:bg-brand-limeHover text-black font-bold text-xs px-5 py-3 rounded-xl flex items-center gap-2 transition shadow-lg shadow-brand-lime/10 cursor-pointer">
                                 <i data-lucide="file-text" class="w-4 h-4"></i>
                                 <span>Preuzmi PDF</span>
                             </button>
+
+                            <!-- Mali kotačić Properties sa svim ostalim gumbima -->
+                            <div class="relative">
+                                <button type="button" onclick="toggleAdminPropertiesMenu(event)" title="Properties (Postavke i alati)"
+                                        class="p-3 rounded-xl bg-brand-dark hover:bg-brand-cardHover text-gray-300 hover:text-brand-lime border border-brand-border transition cursor-pointer flex items-center justify-center">
+                                    <i data-lucide="settings" class="w-4 h-4"></i>
+                                </button>
+                                <div id="admin-properties-dropdown" class="hidden absolute right-0 mt-2 w-56 bg-brand-card border border-brand-border rounded-2xl shadow-2xl p-2 z-30 space-y-1">
+                                    <div class="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-brand-muted border-b border-brand-border/60 mb-1">Properties & Alati</div>
+                                    <button type="button" onclick="toggleAdminPropertiesMenu(); toggleAddMemberModal(true);"
+                                            class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium text-white hover:bg-brand-dark flex items-center gap-2.5 transition cursor-pointer">
+                                        <i data-lucide="user-plus" class="w-4 h-4 text-brand-lime"></i>
+                                        <span>Novi član</span>
+                                    </button>
+                                    <button type="button" onclick="toggleAdminPropertiesMenu(); openMessageModal('Svi članovi (Grupna poruka / Obavijest)');"
+                                            class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium text-white hover:bg-brand-dark flex items-center gap-2.5 transition cursor-pointer">
+                                        <i data-lucide="megaphone" class="w-4 h-4 text-brand-lime"></i>
+                                        <span>Poruka svima</span>
+                                    </button>
+                                    <button type="button" onclick="toggleAdminPropertiesMenu(); exportFullBackup();"
+                                            class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium text-white hover:bg-brand-dark flex items-center gap-2.5 transition cursor-pointer">
+                                        <i data-lucide="database-backup" class="w-4 h-4 text-sky-400"></i>
+                                        <span>Full Backup (JSON)</span>
+                                    </button>
+                                    <label class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium text-white hover:bg-brand-dark flex items-center gap-2.5 transition cursor-pointer">
+                                        <i data-lucide="upload" class="w-4 h-4 text-amber-400"></i>
+                                        <span>Vrati Backup</span>
+                                        <input type="file" id="restore-backup-input" accept=".json" onchange="toggleAdminPropertiesMenu(); importFullBackup(event);" class="hidden">
+                                    </label>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -1318,13 +1283,19 @@
                                class="w-full bg-brand-dark border border-brand-border rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-brand-lime">
                     </div>
                     <div>
-                        <label class="block text-xs font-medium text-brand-muted mb-1">Paket</label>
-                        <select id="new-member-package" class="w-full bg-brand-dark border border-brand-border rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-brand-lime">
-                            <option value="Grupni treninzi|35">Grupni treninzi (35 €)</option>
-                            <option value="Grupni + Open Gym|45">Grupni + Open Gym (45 €)</option>
-                            <option value="Open Gym Mjesečna|30">Open Gym Mjesečna (30 €)</option>
-                        </select>
+                        <label class="block text-xs font-medium text-brand-muted mb-1">OIB</label>
+                        <input type="text" id="new-member-oib" maxlength="11" placeholder="11 znamenki OIB-a"
+                               class="w-full bg-brand-dark border border-brand-border rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-brand-lime">
                     </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-brand-muted mb-1">Paket</label>
+                    <select id="new-member-package" class="w-full bg-brand-dark border border-brand-border rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-brand-lime">
+                        <option value="Grupni treninzi|35">Grupni treninzi (35 €)</option>
+                        <option value="Grupni + Open Gym|45">Grupni + Open Gym (45 €)</option>
+                        <option value="Open Gym Mjesečna|30">Open Gym Mjesečna (30 €)</option>
+                    </select>
                 </div>
 
                 <div class="grid grid-cols-2 gap-3">
@@ -1548,7 +1519,7 @@
     <!-- MODAL DIGITALNA AKREDITACIJA S QR KODOM (ID ČLANA) -->
     <div id="accreditation-modal" onclick="if(event.target === this) closeAccreditationModal()"
          class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-        <div class="relative w-full max-w-[340px] bg-gradient-to-b from-[#1a222d] to-[#11161d] border border-brand-lime/50 rounded-3xl p-6 shadow-2xl animate-fade-in overflow-hidden">
+        <div id="accreditation-card-frame" class="relative w-full max-w-[340px] bg-gradient-to-b from-[#1a222d] to-[#11161d] border border-brand-lime/50 rounded-3xl p-6 shadow-2xl animate-fade-in overflow-hidden">
             <!-- Dekorativna planinska silueta u pozadini -->
             <svg class="absolute -bottom-4 left-0 w-full h-24 text-brand-lime/5 pointer-events-none" viewBox="0 0 240 90" fill="currentColor">
                 <path d="M0 90L45 35L75 65L115 15L155 60L185 30L240 90H0Z"/>
@@ -1556,9 +1527,9 @@
 
             <!-- Zaglavlje akreditacije -->
             <div class="flex items-center justify-between mb-5">
-                <span class="px-3 py-1 rounded-full bg-brand-lime text-black text-[11px] font-extrabold uppercase tracking-wider">Aktivno</span>
+                <span id="accreditation-status-badge" class="px-3 py-1 rounded-full bg-brand-lime text-black text-[11px] font-extrabold uppercase tracking-wider">Aktivno</span>
                 <div class="flex items-center gap-2">
-                    <span class="font-display font-black italic text-sm text-white">CROSS<span class="text-brand-lime">PORT</span></span>
+                    <span class="font-display font-black italic text-sm text-white">CROSS<span class="text-brand-lime">SPORT</span></span>
                     <button onclick="closeAccreditationModal()" class="text-brand-muted hover:text-white p-1 rounded-lg transition cursor-pointer">
                         <i data-lucide="x" class="w-5 h-5"></i>
                     </button>
@@ -1644,6 +1615,11 @@
                                class="w-full bg-brand-card border border-brand-border rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-lime">
                     </div>
                     <div>
+                        <label class="block text-[10px] font-medium text-brand-muted mb-1">OIB</label>
+                        <input type="text" id="mh-edit-oib" maxlength="11" placeholder="11 znamenki OIB-a"
+                               class="w-full bg-brand-card border border-brand-border rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-lime">
+                    </div>
+                    <div>
                         <label class="block text-[10px] font-medium text-brand-muted mb-1">Paket članarine</label>
                         <select id="mh-edit-package"
                                 class="w-full bg-brand-card border border-brand-border rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-lime">
@@ -1652,8 +1628,8 @@
                             <option value="Open Gym Mjesečna|30">Open Gym Mjesečna (30 €)</option>
                         </select>
                     </div>
-                    <div class="sm:col-span-2 lg:col-span-3">
-                        <label class="block text-[10px] font-medium text-brand-muted mb-1">Napomena (zdravstveno stanje, ciljevi, OIB...)</label>
+                    <div class="sm:col-span-2">
+                        <label class="block text-[10px] font-medium text-brand-muted mb-1">Napomena (zdravstveno stanje, ciljevi...)</label>
                         <input type="text" id="mh-edit-note" placeholder="Dodatna napomena o članu..."
                                class="w-full bg-brand-card border border-brand-border rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-lime">
                     </div>
@@ -1687,6 +1663,82 @@
                 <span class="text-[11px] text-brand-muted">Promjene evidencije se automatski spremaju</span>
                 <button onclick="closeMemberHistoryModal()" class="px-5 py-2 rounded-xl bg-brand-dark hover:bg-brand-cardHover border border-brand-border text-white text-xs font-semibold transition cursor-pointer">
                     Zatvori pregled
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- POPUP PROZOR ZA ODABIR POLJA ZA PDF ISPIS -->
+    <div id="pdf-options-modal" onclick="if(event.target === this) closePdfOptionsModal()"
+         class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-brand-card border border-brand-border rounded-3xl w-full max-w-md p-6 shadow-2xl animate-fade-in">
+            <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-brand-lime/15 text-brand-lime flex items-center justify-center">
+                        <i data-lucide="printer" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold text-white">Opcije PDF ispisa</h3>
+                        <p class="text-[11px] text-brand-muted">Odaberi stupce koji će biti prikazani u PDF dokumentu</p>
+                    </div>
+                </div>
+                <button onclick="closePdfOptionsModal()" class="text-brand-muted hover:text-white p-1 cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 my-4">
+                <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-brand-dark border border-brand-border/70 text-xs text-white cursor-pointer select-none">
+                    <input type="checkbox" class="pdf-col-checkbox accent-[#b8f227] w-4 h-4" value="id" checked>
+                    <span>ID člana</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-brand-dark border border-brand-border/70 text-xs text-white cursor-pointer select-none">
+                    <input type="checkbox" class="pdf-col-checkbox accent-[#b8f227] w-4 h-4" value="firstName" checked>
+                    <span>Ime</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-brand-dark border border-brand-border/70 text-xs text-white cursor-pointer select-none">
+                    <input type="checkbox" class="pdf-col-checkbox accent-[#b8f227] w-4 h-4" value="lastName" checked>
+                    <span>Prezime</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-brand-dark border border-brand-border/70 text-xs text-white cursor-pointer select-none">
+                    <input type="checkbox" class="pdf-col-checkbox accent-[#b8f227] w-4 h-4" value="oib" checked>
+                    <span>OIB</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-brand-dark border border-brand-border/70 text-xs text-white cursor-pointer select-none">
+                    <input type="checkbox" class="pdf-col-checkbox accent-[#b8f227] w-4 h-4" value="phone" checked>
+                    <span>Broj telefona</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-brand-dark border border-brand-border/70 text-xs text-white cursor-pointer select-none">
+                    <input type="checkbox" class="pdf-col-checkbox accent-[#b8f227] w-4 h-4" value="email">
+                    <span>E-mail</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-brand-dark border border-brand-border/70 text-xs text-white cursor-pointer select-none">
+                    <input type="checkbox" class="pdf-col-checkbox accent-[#b8f227] w-4 h-4" value="address">
+                    <span>Adresa</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-brand-dark border border-brand-border/70 text-xs text-white cursor-pointer select-none">
+                    <input type="checkbox" class="pdf-col-checkbox accent-[#b8f227] w-4 h-4" value="package" checked>
+                    <span>Paket</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-brand-dark border border-brand-border/70 text-xs text-white cursor-pointer select-none">
+                    <input type="checkbox" class="pdf-col-checkbox accent-[#b8f227] w-4 h-4" value="price" checked>
+                    <span>Iznos (EUR)</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-brand-dark border border-brand-border/70 text-xs text-white cursor-pointer select-none">
+                    <input type="checkbox" class="pdf-col-checkbox accent-[#b8f227] w-4 h-4" value="validUntil">
+                    <span>Vrijedi do</span>
+                </label>
+                <label class="col-span-2 flex items-center gap-2.5 p-2.5 rounded-xl bg-brand-dark border border-brand-border/70 text-xs text-white cursor-pointer select-none">
+                    <input type="checkbox" class="pdf-col-checkbox accent-[#b8f227] w-4 h-4" value="status" checked>
+                    <span>Uplata članarine (Plaćeno / Neplaćeno)</span>
+                </label>
+            </div>
+
+            <div class="pt-3 border-t border-brand-border/60 flex justify-end gap-2">
+                <button type="button" onclick="closePdfOptionsModal()" class="px-4 py-2.5 rounded-xl bg-brand-dark text-gray-300 text-xs font-semibold hover:text-white cursor-pointer">Odustani</button>
+                <button type="button" onclick="confirmExportMembersPDF()" class="px-5 py-2.5 rounded-xl bg-brand-lime hover:bg-brand-limeHover text-black text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                    <i data-lucide="file-text" class="w-4 h-4"></i>
+                    <span>Generiraj PDF</span>
                 </button>
             </div>
         </div>
@@ -1864,12 +1916,12 @@
         ];
 
         const DEFAULT_MEMBERS = [
-            { id: 'M-101', name: 'Sven Maričić', phone: '091 552 1041', email: 'sven.maricic@email.hr', address: 'Supilova 14, Delnice', note: 'Redoviti član', package: 'Grupni treninzi', price: 35, validUntil: '2026-12-15', paid: true, approved: true, lastPayment: '2026-11-15' },
-            { id: 'M-102', name: 'Luka Kovačević', phone: '098 412 8890', email: 'luka.kovacevic@email.hr', address: 'Lujzijanska 22, Delnice', note: '', package: 'Grupni treninzi', price: 35, validUntil: '2026-12-05', paid: true, approved: true, lastPayment: '2026-11-05' },
-            { id: 'M-103', name: 'Petra Abramović', phone: '095 771 3302', email: 'petra.abramovic@email.hr', address: 'Goranska 8, Delnice', note: '', package: 'Grupni + Open Gym', price: 45, validUntil: '2026-11-10', paid: false, approved: true, lastPayment: '2026-10-10' },
-            { id: 'M-104', name: 'Ivan Štimac', phone: '091 902 4411', email: 'ivan.stimac@email.hr', address: 'Školska 3, Delnice', note: '', package: 'Grupni treninzi', price: 35, validUntil: '2026-12-18', paid: true, approved: true, lastPayment: '2026-11-18' },
-            { id: 'M-105', name: 'Maja Tomac', phone: '099 634 1129', email: 'maja.tomac@email.hr', address: 'Kralja Tomislava 19, Delnice', note: '', package: 'Grupni treninzi', price: 35, validUntil: '2026-11-02', paid: false, approved: true, lastPayment: '2026-10-02' },
-            { id: 'M-106', name: 'Filip Raukar', phone: '091 318 7765', email: 'filip.raukar@email.hr', address: 'Petehovac 5, Delnice', note: '', package: 'Grupni + Open Gym', price: 45, validUntil: '2026-12-12', paid: true, approved: true, lastPayment: '2026-11-12' }
+            { id: 'M-101', name: 'Sven Maričić', oib: '12345678901', phone: '091 552 1041', email: 'sven.maricic@email.hr', address: 'Supilova 14, Delnice', note: 'Redoviti član', package: 'Grupni treninzi', price: 35, validUntil: '2026-12-15', paid: true, approved: true, lastPayment: '2026-11-15' },
+            { id: 'M-102', name: 'Luka Kovačević', oib: '23456789012', phone: '098 412 8890', email: 'luka.kovacevic@email.hr', address: 'Lujzijanska 22, Delnice', note: '', package: 'Grupni treninzi', price: 35, validUntil: '2026-12-05', paid: true, approved: true, lastPayment: '2026-11-05' },
+            { id: 'M-103', name: 'Petra Abramović', oib: '34567890123', phone: '095 771 3302', email: 'petra.abramovic@email.hr', address: 'Goranska 8, Delnice', note: '', package: 'Grupni + Open Gym', price: 45, validUntil: '2026-11-10', paid: false, approved: true, lastPayment: '2026-10-10' },
+            { id: 'M-104', name: 'Ivan Štimac', oib: '45678901234', phone: '091 902 4411', email: 'ivan.stimac@email.hr', address: 'Školska 3, Delnice', note: '', package: 'Grupni treninzi', price: 35, validUntil: '2026-12-18', paid: true, approved: true, lastPayment: '2026-11-18' },
+            { id: 'M-105', name: 'Maja Tomac', oib: '56789012345', phone: '099 634 1129', email: 'maja.tomac@email.hr', address: 'Kralja Tomislava 19, Delnice', note: '', package: 'Grupni treninzi', price: 35, validUntil: '2026-11-02', paid: false, approved: true, lastPayment: '2026-10-02' },
+            { id: 'M-106', name: 'Filip Raukar', oib: '67890123456', phone: '091 318 7765', email: 'filip.raukar@email.hr', address: 'Petehovac 5, Delnice', note: '', package: 'Grupni + Open Gym', price: 45, validUntil: '2026-12-12', paid: true, approved: true, lastPayment: '2026-11-12' }
         ];
 
         let state = {
@@ -1884,20 +1936,14 @@
             adminFilter: 'sve'
         };
 
-        // ==================== LOGIN LOGIKA (ŠIFRA = DANAŠNJI DATUM) ====================
+        // ==================== LOGIN LOGIKA (FIKSNI PIN: 1111) ====================
         function getTodayCodes() {
             const now = new Date();
             const dd = String(now.getDate()).padStart(2, '0');
             const mm = String(now.getMonth() + 1).padStart(2, '0');
             const yyyy = now.getFullYear();
 
-            const validCodes = [
-                `${mm}${dd}`,     // npr. 1120
-                `${dd}${mm}`,     // npr. 2011
-                `${mm}-${dd}`,    // npr. 11-20
-                `${dd}-${mm}`,    // npr. 20-11
-                `${dd}.${mm}.`    // npr. 20.11.
-            ];
+            const validCodes = ['1111'];
 
             const hrDays = ['Ned', 'Pon', 'Uto', 'Sri', 'Čet', 'Pet', 'Sub'];
             const hrMonths = ['sij', 'velj', 'ožu', 'tra', 'svi', 'lip', 'srp', 'kol', 'ruj', 'lis', 'stu', 'pro'];
@@ -1905,7 +1951,7 @@
             return {
                 fullDateStr: `${dd}.${mm}.${yyyy}.`,
                 shortDateStr: `${hrDays[now.getDay()]}, ${now.getDate()}. ${hrMonths[now.getMonth()]}`,
-                defaultPin: `${mm}${dd}`,
+                defaultPin: '1111',
                 validCodes
             };
         }
@@ -1981,6 +2027,7 @@
                 const email = document.getElementById('reg-email').value.trim();
                 const phone = document.getElementById('reg-phone').value.trim();
                 const address = document.getElementById('reg-address').value.trim();
+                const oib = document.getElementById('reg-oib').value.trim();
 
                 if (!name) return;
 
@@ -1993,6 +2040,7 @@
                 state.members.unshift({
                     id: newId,
                     name,
+                    oib,
                     phone,
                     email,
                     address,
@@ -2304,16 +2352,48 @@
             renderGoals();
             updateNextForYouButton();
             renderAdminMembers();
+            updateMembershipCardStatus();
             updateMessageBadge();
             lucide.createIcons();
         }
 
-        // ==================== ADMIN PANEL FUNKCIJE ====================
+        // ==================== ADMIN PANEL I EVIDENCIJA ČLANOVA ====================
+        const HR_MONTHS_FULL = ['Siječanj', 'Veljača', 'Ožujak', 'Travanj', 'Svibanj', 'Lipanj', 'Srpanj', 'Kolovoz', 'Rujan', 'Listopad', 'Studeni', 'Prosinac'];
+        let activeHistoryMemberId = null;
+        let activeHistoryYear = new Date().getFullYear();
+
+        function ensureMemberPaymentHistory(member) {
+            if (!member.paymentHistory) {
+                member.paymentHistory = {};
+            }
+            [2025, 2026, 2027].forEach(yr => {
+                if (!Array.isArray(member.paymentHistory[yr]) || member.paymentHistory[yr].length !== 12) {
+                    if (yr === 2026) {
+                        const nowMonth = new Date().getMonth();
+                        member.paymentHistory[yr] = Array.from({ length: 12 }, (_, idx) => {
+                            if (idx < nowMonth) return true;
+                            if (idx === nowMonth) return Boolean(member.paid);
+                            return false;
+                        });
+                    } else if (yr === 2025) {
+                        member.paymentHistory[yr] = Array(12).fill(true);
+                    } else {
+                        member.paymentHistory[yr] = Array(12).fill(false);
+                    }
+                }
+            });
+        }
+
         function setAdminFilter(filter) {
             state.adminFilter = filter;
             document.querySelectorAll('.admin-filter-btn').forEach(btn => {
-                if (btn.dataset.adminFilter === filter) {
+                const isSelected = btn.dataset.adminFilter === filter;
+                if (filter === 'pending' && isSelected) {
+                    btn.className = 'admin-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-400 text-black cursor-pointer';
+                } else if (isSelected) {
                     btn.className = 'admin-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-brand-lime text-black cursor-pointer';
+                } else if (btn.dataset.adminFilter === 'pending') {
+                    btn.className = 'admin-filter-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-brand-dark text-amber-300 border border-amber-500/30 hover:text-amber-200 cursor-pointer';
                 } else {
                     btn.className = 'admin-filter-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-brand-dark text-gray-300 border border-brand-border hover:text-white cursor-pointer';
                 }
@@ -2321,38 +2401,59 @@
             renderAdminMembers();
         }
 
+        function approveMember(memberId) {
+            const member = state.members.find(m => m.id === memberId);
+            if (!member) return;
+            member.approved = true;
+            if (member.note && member.note.includes('Pending')) {
+                member.note = 'Odobreni član';
+            }
+            saveState();
+            renderAdminMembers();
+            showToast(`Član ${member.name} je uspješno odobren!`);
+        }
+
         function renderAdminMembers() {
             const tbody = document.getElementById('admin-members-tbody');
             if (!tbody) return;
 
-            const query = (document.getElementById('admin-search-input')?.value || '').toLowerCase().trim();
+            state.members.forEach(m => {
+                if (typeof m.approved === 'undefined') m.approved = true;
+                ensureMemberPaymentHistory(m);
+            });
 
-            // Izračun statistike
+            const searchVal = (document.getElementById('admin-search-input')?.value || '').toLowerCase().trim();
+
             const total = state.members.length;
             const pendingCount = state.members.filter(m => m.approved === false).length;
-            const paidMembers = state.members.filter(m => m.paid);
-            const unpaidCount = total - paidMembers.length;
-            const totalRevenue = paidMembers.reduce((sum, m) => sum + Number(m.price), 0);
+            const paidCount = state.members.filter(m => m.paid).length;
+            const unpaidCount = total - paidCount;
+            const revenue = state.members.filter(m => m.paid).reduce((sum, m) => sum + Number(m.price || 0), 0);
 
-            const pendingBadgeEl = document.getElementById('admin-pending-count');
-            if (pendingBadgeEl) pendingBadgeEl.textContent = pendingCount;
+            const totalEl = document.getElementById('admin-stat-total');
+            const paidEl = document.getElementById('admin-stat-paid');
+            const unpaidEl = document.getElementById('admin-stat-unpaid');
+            const revEl = document.getElementById('admin-stat-revenue');
+            const pendingCountEl = document.getElementById('admin-pending-count');
 
-            document.getElementById('admin-stat-total').textContent = total;
-            document.getElementById('admin-stat-paid').textContent = paidMembers.length;
-            document.getElementById('admin-stat-unpaid').textContent = unpaidCount;
-            document.getElementById('admin-stat-revenue').textContent = `${totalRevenue} €`;
+            if (totalEl) totalEl.textContent = total;
+            if (paidEl) paidEl.textContent = paidCount;
+            if (unpaidEl) unpaidEl.textContent = unpaidCount;
+            if (revEl) revEl.textContent = `${revenue} €`;
+            if (pendingCountEl) pendingCountEl.textContent = pendingCount;
 
-            // Filtriranje
             const filtered = state.members.filter(m => {
-                const matchesSearch = m.name.toLowerCase().includes(query) || 
-                                      m.package.toLowerCase().includes(query) || 
-                                      m.id.toLowerCase().includes(query) ||
-                                      (m.email && m.email.toLowerCase().includes(query)) ||
-                                      (m.address && m.address.toLowerCase().includes(query));
-                if (state.adminFilter === 'pending') return matchesSearch && m.approved === false;
-                if (state.adminFilter === 'placeno') return matchesSearch && m.paid;
-                if (state.adminFilter === 'neplaceno') return matchesSearch && !m.paid;
-                return matchesSearch;
+                const matchesSearch = !searchVal ||
+                    m.name.toLowerCase().includes(searchVal) ||
+                    (m.package || '').toLowerCase().includes(searchVal) ||
+                    (m.id || '').toLowerCase().includes(searchVal) ||
+                    (m.email || '').toLowerCase().includes(searchVal);
+
+                if (!matchesSearch) return false;
+                if (state.adminFilter === 'pending') return m.approved === false;
+                if (state.adminFilter === 'placeno') return m.paid === true;
+                if (state.adminFilter === 'neplaceno') return m.paid === false;
+                return true;
             });
 
             if (filtered.length === 0) {
@@ -2361,117 +2462,74 @@
             }
 
             tbody.innerHTML = filtered.map(m => {
-                const formattedDate = m.validUntil.split('-').reverse().join('.');
                 const isPending = m.approved === false;
+                const statusBadge = isPending
+                    ? `<span class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold">Pending</span>`
+                    : m.paid
+                        ? `<span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-semibold">Plaćeno ✓</span>`
+                        : `<span class="px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-500/30 text-rose-400 text-xs font-semibold">Neplaćeno</span>`;
+
                 return `
-                    <tr class="hover:bg-brand-dark/40 transition ${isPending ? 'bg-amber-500/5' : ''}">
+                    <tr class="hover:bg-brand-dark/50 transition">
                         <td class="py-3.5 px-3">
-                            <button onclick="openMemberHistoryModal('${m.id}')" title="Otvori evidenciju uplata i uredi podatke člana"
-                                    class="text-left group cursor-pointer">
-                                <div class="font-semibold text-white group-hover:text-brand-lime transition text-sm flex items-center gap-1.5 flex-wrap">
+                            <button type="button" onclick="openMemberHistoryModal('${m.id}')" class="text-left group cursor-pointer">
+                                <div class="font-semibold text-white group-hover:text-brand-lime transition flex items-center gap-1.5">
                                     <span>${m.name}</span>
-                                    ${isPending ? `<span class="px-2 py-0.5 rounded-md bg-amber-500/20 border border-amber-500/40 text-amber-300 text-[10px] font-extrabold uppercase tracking-wider">Pending</span>` : ''}
-                                    <i data-lucide="edit-3" class="w-3.5 h-3.5 text-brand-muted group-hover:text-brand-lime transition"></i>
+                                    <span class="text-[10px] font-mono text-brand-muted">(${m.id})</span>
                                 </div>
-                                <div class="text-[11px] text-brand-muted">${m.id} • ${m.phone}${m.address ? ' • ' + m.address : ''}</div>
+                                <div class="text-[11px] text-brand-muted">${m.phone || ''} ${m.email ? '• ' + m.email : ''}</div>
                             </button>
                         </td>
                         <td class="py-3.5 px-3 text-xs text-gray-300">${m.package}</td>
                         <td class="py-3.5 px-3 text-xs font-bold text-white">${m.price} €</td>
-                        <td class="py-3.5 px-3 text-xs text-gray-300">${formattedDate}.</td>
-                        <td class="py-3.5 px-3">
-                            ${isPending
-                                ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300 text-xs font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>Pending (Čeka odobrenje)</span>`
-                                : m.paid 
-                                    ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 text-xs font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Plaćeno</span>`
-                                    : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-400 text-xs font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>Neplaćeno</span>`
-                            }
-                        </td>
+                        <td class="py-3.5 px-3 text-xs text-gray-300">${m.validUntil ? m.validUntil.split('-').reverse().join('.') + '.' : '-'}</td>
+                        <td class="py-3.5 px-3">${statusBadge}</td>
                         <td class="py-3.5 px-3 text-right">
-                            <div class="inline-flex items-center gap-2">
+                            <div class="inline-flex items-center justify-end gap-1.5">
                                 ${isPending ? `
-                                    <button onclick="approvePendingMember('${m.id}')" 
-                                            class="px-3 py-1.5 rounded-xl text-xs font-bold bg-brand-lime text-black hover:bg-brand-limeHover transition cursor-pointer">
+                                    <button onclick="approveMember('${m.id}')" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-bold text-xs transition cursor-pointer">
                                         Odobri člana
                                     </button>
-                                ` : `
-                                    <button onclick="toggleMemberPayment('${m.id}')" 
-                                            class="px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
-                                                m.paid 
-                                                    ? 'bg-brand-dark border border-brand-border text-gray-300 hover:text-rose-400' 
-                                                    : 'bg-brand-lime text-black font-bold hover:bg-brand-limeHover'
-                                            }">
-                                        ${m.paid ? 'Označi neplaćeno' : 'Evidentiraj uplatu'}
-                                    </button>
-                                `}
-                                <button onclick="deleteMember('${m.id}')" title="Ukloni člana"
-                                        class="p-1.5 rounded-lg text-brand-muted hover:text-rose-400 hover:bg-brand-dark transition cursor-pointer">
-                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                ` : ''}
+                                <button onclick="openMemberHistoryModal('${m.id}')" title="Evidencija po mjesecima i uređivanje"
+                                        class="p-1.5 rounded-xl bg-brand-dark hover:bg-brand-cardHover border border-brand-border text-gray-300 hover:text-brand-lime transition cursor-pointer">
+                                    <i data-lucide="calendar-range" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <button onclick="toggleMemberPayment('${m.id}')"
+                                        class="px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
+                                            m.paid
+                                                ? 'bg-brand-dark hover:bg-rose-500/20 text-gray-300 hover:text-rose-300 border border-brand-border'
+                                                : 'bg-brand-lime hover:bg-brand-limeHover text-black font-bold'
+                                        }">
+                                    ${m.paid ? 'Poništi' : 'Evidentiraj'}
                                 </button>
                             </div>
                         </td>
                     </tr>
                 `;
             }).join('');
-
             lucide.createIcons();
-        }
-
-        function approvePendingMember(memberId) {
-            const member = state.members.find(m => m.id === memberId);
-            if (!member) return;
-            member.approved = true;
-            if (member.note === 'Čeka odobrenje administratora (Pending)') {
-                member.note = 'Odobreno od strane administratora';
-            }
-            saveState();
-            renderAdminMembers();
-            showToast(`Član ${member.name} je uspješno odobren i aktiviran!`);
-        }
-
-        // ==================== POJEDINAČNA EVIDENCIJA ČLANA PO MJESECIMA/GODINAMA ====================
-        let activeHistoryMemberId = null;
-        let activeHistoryYear = 2026;
-        const HR_MONTHS_FULL = [
-            'Siječanj', 'Veljača', 'Ožujak', 'Travanj', 'Svibanj', 'Lipanj',
-            'Srpanj', 'Kolovoz', 'Rujan', 'Listopad', 'Studeni', 'Prosinac'
-        ];
-
-        function ensureMemberPaymentHistory(member) {
-            if (!member.paymentHistory) {
-                member.paymentHistory = {
-                    2025: [true, true, true, true, true, true, false, false, true, true, true, true],
-                    2026: [
-                        true, true, true, true, true, true,
-                        true, true, true, true, member.paid, false
-                    ],
-                    2027: Array(12).fill(false)
-                };
-            }
-            if (!member.paymentHistory[2025]) member.paymentHistory[2025] = Array(12).fill(false);
-            if (!member.paymentHistory[2026]) member.paymentHistory[2026] = Array(12).fill(false);
-            if (!member.paymentHistory[2027]) member.paymentHistory[2027] = Array(12).fill(false);
         }
 
         function openMemberHistoryModal(memberId) {
             const member = state.members.find(m => m.id === memberId);
             if (!member) return;
-
-            activeHistoryMemberId = memberId;
-            activeHistoryYear = 2026;
             ensureMemberPaymentHistory(member);
+            activeHistoryMemberId = memberId;
+            activeHistoryYear = new Date().getFullYear();
 
             document.getElementById('mh-member-id').textContent = member.id;
-            document.getElementById('mh-member-name').textContent = member.name;
-            document.getElementById('mh-member-phone').textContent = [member.phone, member.email, member.address].filter(Boolean).join(' • ');
             document.getElementById('mh-member-package').textContent = `${member.package} • ${member.price} €/mj`;
+            document.getElementById('mh-member-name').textContent = member.name;
+            document.getElementById('mh-member-phone').textContent = `${member.phone || '-'} ${member.address ? '• ' + member.address : ''}`;
 
-            // Popuni polja za uređivanje podataka člana
             document.getElementById('mh-edit-name').value = member.name || '';
             document.getElementById('mh-edit-phone').value = member.phone || '';
             document.getElementById('mh-edit-email').value = member.email || '';
             document.getElementById('mh-edit-address').value = member.address || '';
+            document.getElementById('mh-edit-oib').value = member.oib || '';
             document.getElementById('mh-edit-note').value = member.note || '';
+
             const pkgSelect = document.getElementById('mh-edit-package');
             const pkgVal = `${member.package}|${member.price}`;
             if ([...pkgSelect.options].some(o => o.value === pkgVal)) {
@@ -2481,44 +2539,6 @@
             renderMemberHistoryModal();
             document.getElementById('member-history-modal').classList.remove('hidden');
             lucide.createIcons();
-        }
-
-        function saveEditedMemberDetails() {
-            const member = state.members.find(m => m.id === activeHistoryMemberId);
-            if (!member) return;
-
-            const updatedName = document.getElementById('mh-edit-name').value.trim();
-            if (!updatedName) {
-                showToast('Ime i prezime člana ne može biti prazno.');
-                return;
-            }
-
-            const [pkgName, pkgPrice] = document.getElementById('mh-edit-package').value.split('|');
-
-            member.name = updatedName;
-            member.phone = document.getElementById('mh-edit-phone').value.trim();
-            member.email = document.getElementById('mh-edit-email').value.trim();
-            member.address = document.getElementById('mh-edit-address').value.trim();
-            member.note = document.getElementById('mh-edit-note').value.trim();
-            member.package = pkgName;
-            member.price = Number(pkgPrice);
-
-            // Ažuriraj zaglavlje modala
-            document.getElementById('mh-member-name').textContent = member.name;
-            document.getElementById('mh-member-phone').textContent = [member.phone, member.email, member.address].filter(Boolean).join(' • ');
-            document.getElementById('mh-member-package').textContent = `${member.package} • ${member.price} €/mj`;
-
-            // Ako je uređivan prvi član (M-101), osvježi prikaz imena u zaglavlju i iskaznici
-            if (member.id === 'M-101') {
-                state.username = member.name;
-                document.getElementById('topbar-username').textContent = member.name;
-                document.getElementById('card-member-name').textContent = member.name;
-            }
-
-            saveState();
-            renderMemberHistoryModal();
-            renderAdminMembers();
-            showToast(`Podaci za člana ${member.name} su uspješno spremljeni!`);
         }
 
         function closeMemberHistoryModal() {
@@ -2536,43 +2556,65 @@
             if (!member) return;
             ensureMemberPaymentHistory(member);
 
-            // Ažuriraj gumbe godina
             document.querySelectorAll('.mh-year-btn').forEach(btn => {
-                if (Number(btn.dataset.mhYear) === activeHistoryYear) {
-                    btn.className = 'mh-year-btn px-3 py-1 rounded-lg text-xs font-bold bg-brand-lime text-black cursor-pointer';
-                } else {
-                    btn.className = 'mh-year-btn px-3 py-1 rounded-lg text-xs font-semibold bg-brand-card text-gray-300 border border-brand-border hover:text-white cursor-pointer';
-                }
+                const yr = Number(btn.dataset.mhYear);
+                btn.className = yr === activeHistoryYear
+                    ? 'mh-year-btn px-3 py-1 rounded-lg text-xs font-bold bg-brand-lime text-black cursor-pointer'
+                    : 'mh-year-btn px-3 py-1 rounded-lg text-xs font-semibold bg-brand-card text-gray-300 border border-brand-border cursor-pointer';
             });
 
-            const yearArr = member.paymentHistory[activeHistoryYear];
-            const paidMonthsCount = yearArr.filter(Boolean).length;
-            const totalEur = paidMonthsCount * Number(member.price);
-            document.getElementById('mh-year-summary').textContent = `${paidMonthsCount} / 12 mj. (${totalEur} €)`;
+            const yearArr = member.paymentHistory[activeHistoryYear] || Array(12).fill(false);
+            const paidMonths = yearArr.filter(Boolean).length;
+            document.getElementById('mh-year-summary').textContent = `${paidMonths} / 12 mj. (${paidMonths * Number(member.price || 35)} €)`;
 
             const grid = document.getElementById('mh-months-grid');
-            grid.innerHTML = HR_MONTHS_FULL.map((monthName, idx) => {
+            grid.innerHTML = HR_MONTHS_FULL.map((mName, idx) => {
                 const isPaid = yearArr[idx];
                 return `
-                    <button onclick="toggleMemberMonthPayment(${idx})"
-                            class="p-3 rounded-2xl border text-left transition cursor-pointer flex flex-col justify-between ${
-                                isPaid 
-                                    ? 'bg-emerald-500/10 border-emerald-500/40 hover:border-emerald-400' 
-                                    : 'bg-brand-dark/70 border-brand-border hover:border-brand-lime/50'
+                    <button type="button" onclick="toggleMemberMonthPayment(${idx})"
+                            class="p-3 rounded-2xl border text-left transition cursor-pointer ${
+                                isPaid
+                                    ? 'bg-emerald-500/10 border-emerald-500/40 hover:border-emerald-400'
+                                    : 'bg-brand-dark border-brand-border hover:border-rose-500/50'
                             }">
-                        <div class="flex items-center justify-between w-full">
-                            <span class="text-xs font-bold text-white">${monthName}</span>
-                            <span class="w-2 h-2 rounded-full ${isPaid ? 'bg-emerald-400' : 'bg-rose-400'}"></span>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-white">${mName}</span>
+                            <span class="w-2.5 h-2.5 rounded-full ${isPaid ? 'bg-emerald-400' : 'bg-rose-400'}"></span>
                         </div>
-                        <div class="mt-2 flex items-center justify-between w-full">
-                            <span class="text-[11px] font-semibold ${isPaid ? 'text-emerald-400' : 'text-rose-400'}">
-                                ${isPaid ? 'Plaćeno' : 'Neplaćeno'}
-                            </span>
-                            <span class="text-[11px] text-brand-muted">${isPaid ? member.price + ' €' : '0 €'}</span>
+                        <div class="flex items-center justify-between mt-2 text-[11px]">
+                            <span class="${isPaid ? 'text-emerald-400 font-semibold' : 'text-rose-400'}">${isPaid ? 'Plaćeno' : 'Neplaćeno'}</span>
+                            <span class="text-brand-muted">${isPaid ? member.price + ' €' : '0 €'}</span>
                         </div>
                     </button>
                 `;
             }).join('');
+        }
+
+        function saveEditedMemberDetails() {
+            const member = state.members.find(m => m.id === activeHistoryMemberId);
+            if (!member) return;
+
+            const newName = document.getElementById('mh-edit-name').value.trim();
+            if (newName) member.name = newName;
+            member.phone = document.getElementById('mh-edit-phone').value.trim();
+            member.email = document.getElementById('mh-edit-email').value.trim();
+            member.address = document.getElementById('mh-edit-address').value.trim();
+            member.oib = document.getElementById('mh-edit-oib').value.trim();
+            member.note = document.getElementById('mh-edit-note').value.trim();
+
+            const [pkgName, pkgPrice] = document.getElementById('mh-edit-package').value.split('|');
+            member.package = pkgName;
+            member.price = Number(pkgPrice);
+
+            document.getElementById('mh-member-name').textContent = member.name;
+            document.getElementById('mh-member-package').textContent = `${member.package} • ${member.price} €/mj`;
+            document.getElementById('mh-member-phone').textContent = `${member.phone || '-'} ${member.address ? '• ' + member.address : ''}`;
+
+            saveState();
+            renderMemberHistoryModal();
+            renderAdminMembers();
+            updateMembershipCardStatus();
+            showToast(`Podaci za člana ${member.name} su uspješno spremljeni.`);
         }
 
         function toggleMemberMonthPayment(monthIndex) {
@@ -2582,343 +2624,295 @@
 
             member.paymentHistory[activeHistoryYear][monthIndex] = !member.paymentHistory[activeHistoryYear][monthIndex];
 
-            // Ako se mijenja trenutni mjesec (Studeni 2026 - index 10), sinkroniziraj i glavni status člana
-            if (activeHistoryYear === 2026 && monthIndex === 10) {
-                member.paid = member.paymentHistory[2026][10];
+            const now = new Date();
+            if (activeHistoryYear === now.getFullYear() && monthIndex === now.getMonth()) {
+                member.paid = member.paymentHistory[activeHistoryYear][monthIndex];
             }
 
             saveState();
             renderMemberHistoryModal();
             renderAdminMembers();
-            const statusText = member.paymentHistory[activeHistoryYear][monthIndex] ? 'PLAĆENO' : 'NEPLAĆENO';
-            showToast(`${member.name} • ${HR_MONTHS_FULL[monthIndex]} ${activeHistoryYear}. označeno kao ${statusText}.`);
+            updateMembershipCardStatus();
         }
 
         function toggleMemberPayment(memberId) {
             const member = state.members.find(m => m.id === memberId);
             if (!member) return;
+            ensureMemberPaymentHistory(member);
 
             member.paid = !member.paid;
+            const now = new Date();
+            const yr = now.getFullYear();
+            const mIdx = now.getMonth();
+            if (member.paymentHistory[yr]) {
+                member.paymentHistory[yr][mIdx] = member.paid;
+            }
             if (member.paid) {
-                const today = new Date();
-                member.lastPayment = today.toISOString().split('T')[0];
-                const nextMonth = new Date(today.setMonth(today.getMonth() + 1));
-                member.validUntil = nextMonth.toISOString().split('T')[0];
-                showToast(`Evidentirana uplata (${member.price} €) za člana: ${member.name}.`);
-            } else {
-                showToast(`Status člana ${member.name} promijenjen u NEPLAĆENO.`);
+                member.lastPayment = now.toISOString().split('T')[0];
             }
 
             saveState();
             renderAdminMembers();
-        }
-
-        function deleteMember(memberId) {
-            const member = state.members.find(m => m.id === memberId);
-            if (!member) return;
-            state.members = state.members.filter(m => m.id !== memberId);
-            saveState();
-            renderAdminMembers();
-            showToast(`Član ${member.name} je uklonjen iz evidencije.`);
+            updateMembershipCardStatus();
+            showToast(member.paid
+                ? `Evidentirana uplata za člana ${member.name}.`
+                : `Poništena uplata za člana ${member.name}.`
+            );
         }
 
         function toggleAddMemberModal(show) {
             const modal = document.getElementById('add-member-modal');
+            if (!modal) return;
             if (show) {
-                const nextMonth = new Date();
-                nextMonth.setMonth(nextMonth.getMonth() + 1);
-                document.getElementById('new-member-expiry').value = nextMonth.toISOString().split('T')[0];
+                const expiryInput = document.getElementById('new-member-expiry');
+                if (expiryInput && !expiryInput.value) {
+                    const nextMonth = new Date();
+                    nextMonth.setMonth(nextMonth.getMonth() + 1);
+                    expiryInput.value = nextMonth.toISOString().split('T')[0];
+                }
                 modal.classList.remove('hidden');
             } else {
                 modal.classList.add('hidden');
             }
+        }
+
+        // ==================== IZVOZ PODATAKA (CSV, PDF POPUP, FULL BACKUP) ====================
+        function toggleAdminPropertiesMenu(e) {
+            if (e) e.stopPropagation();
+            const menu = document.getElementById('admin-properties-dropdown');
+            if (menu) menu.classList.toggle('hidden');
+        }
+
+        document.addEventListener('click', (e) => {
+            const menu = document.getElementById('admin-properties-dropdown');
+            if (menu && !menu.classList.contains('hidden') && !menu.contains(e.target)) {
+                menu.classList.add('hidden');
+            }
+        });
+
+        function openPdfOptionsModal() {
+            const modal = document.getElementById('pdf-options-modal');
+            if (modal) modal.classList.remove('hidden');
             lucide.createIcons();
         }
 
+        function closePdfOptionsModal() {
+            const modal = document.getElementById('pdf-options-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function confirmExportMembersPDF() {
+            const selectedCols = [...document.querySelectorAll('.pdf-col-checkbox:checked')].map(cb => cb.value);
+            if (selectedCols.length === 0) {
+                showToast('Odaberite barem jedan stupac za ispis u PDF.');
+                return;
+            }
+            closePdfOptionsModal();
+            exportMembersPDF(selectedCols);
+        }
+
         function exportMembersCSV() {
-            const headers = ['ID Clana', 'Ime i Prezime', 'Telefon', 'Email', 'Adresa', 'Paket', 'Iznos (EUR)', 'Vrijedi Do', 'Status Placanja', 'Zadnja Uplata', 'Napomena'];
+            const headers = ['ID', 'Ime i prezime', 'OIB', 'Telefon', 'Email', 'Adresa', 'Paket', 'Iznos (EUR)', 'Vrijedi do', 'Status uplate'];
             const rows = state.members.map(m => [
                 m.id,
-                `"${m.name}"`,
-                `"${m.phone || ''}"`,
-                `"${m.email || ''}"`,
-                `"${m.address || ''}"`,
-                `"${m.package}"`,
+                `"${(m.name || '').replace(/"/g, '""')}"`,
+                `"${m.oib || '-'}"`,
+                `"${m.phone || '-'}"`,
+                `"${m.email || '-'}"`,
+                `"${(m.address || '-').replace(/"/g, '""')}"`,
+                `"${m.package || '-'}"`,
                 m.price,
-                m.validUntil,
-                m.paid ? 'PLACENO' : 'NEPLACENO',
-                m.lastPayment,
-                `"${m.note || ''}"`
+                m.validUntil || '-',
+                m.paid ? 'Plaćeno' : 'Neplaćeno'
             ]);
 
-            // BOM (\uFEFF) osigurava ispravan prikaz hrvatskih znakova (č, ć, ž, š, đ) u Excelu
             const csvContent = '\uFEFF' + [headers.join(';'), ...rows.map(r => r.join(';'))].join('\n');
             const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-
             const link = document.createElement('a');
-            const dateStamp = new Date().toISOString().split('T')[0];
-            link.setAttribute('href', url);
-            link.setAttribute('download', `Crossport_Delnice_Clanovi_${dateStamp}.csv`);
-            document.body.appendChild(link);
+            link.href = URL.createObjectURL(blob);
+            link.download = `crosssport-clanovi-${new Date().toISOString().split('T')[0]}.csv`;
             link.click();
-            document.body.removeChild(link);
-            URL.revokeObjectURL(url);
-
-            showToast('Popis članova i evidencija članarina uspješno preuzeti (CSV)!');
+            showToast('CSV / Excel tablica članova je preuzeta!');
         }
 
-        function exportFullBackup() {
-            const now = new Date();
-            const dateStamp = now.toISOString().split('T')[0];
+        async function exportMembersPDF(selectedCols = ['id', 'firstName', 'lastName', 'oib', 'phone', 'package', 'price', 'status']) {
+            if (!window.jspdf || !window.jspdf.jsPDF) {
+                showToast('PDF biblioteka se još učitava, pokušajte ponovno za sekundu.');
+                return;
+            }
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({ orientation: selectedCols.length > 7 ? 'landscape' : 'portrait', unit: 'mm', format: 'a4' });
+            const pageWidth = doc.internal.pageSize.getWidth();
 
-            const backupPayload = {
-                app: 'Crossport Delnice Web App',
-                version: '1.0',
-                exportedAt: now.toISOString(),
-                data: {
-                    members: state.members,
-                    classes: state.classes,
-                    goals: state.goals,
-                    messages: state.messages,
-                    occupancyCount: state.occupancyCount
-                }
-            };
-
-            const jsonStr = JSON.stringify(backupPayload, null, 2);
-            const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-
-            const link = document.createElement('a');
-            link.href = url;
-            link.download = `Crossport_Delnice_FULL_BACKUP_${dateStamp}.json`;
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            URL.revokeObjectURL(url);
-
-            showToast('Potpuni backup (članovi, evidencije, raspored i poruke) je uspješno preuzet!');
-        }
-
-        function importFullBackup(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                try {
-                    const parsed = JSON.parse(e.target.result);
-                    const backupData = parsed.data || parsed;
-
-                    if (Array.isArray(backupData.members)) state.members = backupData.members;
-                    if (Array.isArray(backupData.classes)) state.classes = backupData.classes;
-                    if (Array.isArray(backupData.goals)) state.goals = backupData.goals;
-                    if (Array.isArray(backupData.messages)) state.messages = backupData.messages;
-                    if (typeof backupData.occupancyCount === 'number') state.occupancyCount = backupData.occupancyCount;
-
-                    saveState();
-                    renderAll();
-                    showToast('Sigurnosna kopija (Backup) je uspješno učitana i vraćena!');
-                } catch (err) {
-                    showToast('Neispravna backup datoteka! Odaberite valjani .json backup.');
-                }
-                event.target.value = '';
-            };
-            reader.readAsText(file);
-        }
-
-        function exportMembersPDF() {
+            // Učitavanje UTF-8 fonta (Roboto) s punom podrškom za hrvatske znakove (č, ć, ž, š, đ)
+            let activeFont = 'helvetica';
+            let hasUnicodeFont = false;
             try {
-                const { jsPDF } = window.jspdf;
-                const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+                const toBase64 = (buf) => {
+                    const bytes = new Uint8Array(buf);
+                    let binary = '';
+                    const chunk = 0x8000;
+                    for (let i = 0; i < bytes.length; i += chunk) {
+                        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+                    }
+                    return btoa(binary);
+                };
 
-                const now = new Date();
-                const dateFormatted = `${String(now.getDate()).padStart(2, '0')}.${String(now.getMonth() + 1).padStart(2, '0')}.${now.getFullYear()}.`;
+                const [regRes, boldRes] = await Promise.all([
+                    fetch('https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/fonts/Roboto/Roboto-Regular.ttf'),
+                    fetch('https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/fonts/Roboto/Roboto-Medium.ttf')
+                ]);
 
-                // Minimalističko LIGHT zaglavlje s neon limeta akcentnom trakom
-                doc.setFillColor(184, 242, 39); // Brand Lime (#b8f227) tanka traka na vrhu
-                doc.rect(0, 0, 210, 3.5, 'F');
+                if (regRes.ok && boldRes.ok) {
+                    const [regBuf, boldBuf] = await Promise.all([regRes.arrayBuffer(), boldRes.arrayBuffer()]);
+                    doc.addFileToVFS('Roboto-Regular.ttf', toBase64(regBuf));
+                    doc.addFont('Roboto-Regular.ttf', 'Roboto', 'normal');
+                    doc.addFileToVFS('Roboto-Bold.ttf', toBase64(boldBuf));
+                    doc.addFont('Roboto-Bold.ttf', 'Roboto', 'bold');
+                    activeFont = 'Roboto';
+                    hasUnicodeFont = true;
+                }
+            } catch (e) {
+                hasUnicodeFont = false;
+            }
 
-                // Minimalistički planinski simbol uz naslov
-                doc.setFillColor(184, 242, 39);
-                doc.triangle(14, 21, 19.5, 13, 25, 21, 'F');
-                doc.setFillColor(17, 24, 39);
-                doc.triangle(21, 21, 25.5, 15, 30, 21, 'F');
-
-                doc.setTextColor(17, 24, 39);
-                doc.setFont('helvetica', 'bold');
-                doc.setFontSize(17);
-                doc.text('CROSSPORT DELNICE', 34, 18.5);
-
-                doc.setTextColor(107, 114, 128);
-                doc.setFont('helvetica', 'normal');
-                doc.setFontSize(9.5);
-                doc.text('EVIDENCIJA CLANOVA I CLANARINA', 34, 23.5);
-
-                // Desna strana zaglavlja: Datum i lokacija
-                doc.setTextColor(17, 24, 39);
-                doc.setFont('helvetica', 'bold');
-                doc.setFontSize(9);
-                doc.text(`Datum: ${dateFormatted}`, 196, 17, { align: 'right' });
-                doc.setTextColor(107, 114, 128);
-                doc.setFont('helvetica', 'normal');
-                doc.setFontSize(8.5);
-                doc.text('Supilova ul., 51300 Delnice', 196, 22, { align: 'right' });
-
-                // Diskretna linija razdvajanja
-                doc.setDrawColor(229, 231, 235);
-                doc.setLineWidth(0.4);
-                doc.line(14, 29, 196, 29);
-
-                // 4 minimalističke KPI kartice (Light stil)
-                const paidCount = state.members.filter(m => m.paid).length;
-                const unpaidCount = state.members.length - paidCount;
-                const totalRevenue = state.members.filter(m => m.paid).reduce((s, m) => s + Number(m.price), 0);
-
-                const kpis = [
-                    { label: 'UKUPNO CLANOVA', value: `${state.members.length}`, color: [17, 24, 39] },
-                    { label: 'PLACENO', value: `${paidCount}`, color: [16, 145, 80] },
-                    { label: 'NEPLACENO', value: `${unpaidCount}`, color: [215, 45, 65] },
-                    { label: 'UKUPNI PRIHOD', value: `${totalRevenue} EUR`, color: [17, 24, 39] }
-                ];
-
-                kpis.forEach((kpi, idx) => {
-                    const boxX = 14 + idx * 46.5;
-                    doc.setFillColor(249, 250, 251);
-                    doc.setDrawColor(229, 231, 235);
-                    doc.roundedRect(boxX, 34, 42.5, 16, 2, 2, 'FD');
-
-                    doc.setFont('helvetica', 'bold');
-                    doc.setFontSize(7);
-                    doc.setTextColor(107, 114, 128);
-                    doc.text(kpi.label, boxX + 3.5, 39.5);
-
-                    doc.setFontSize(12);
-                    doc.setTextColor(...kpi.color);
-                    doc.text(kpi.value, boxX + 3.5, 46.5);
-                });
-
-                // Pomoćna funkcija za siguran ispis u standardnom PDF fontu
-                const cleanHr = (str) => String(str)
+            // Pomoćna funkcija za tekst (čuva čćžšđ ako je UTF-8 font učitan, inače sigurno pretvara bez gubitka slova)
+            const txt = (val) => {
+                const s = String(val ?? '-');
+                if (hasUnicodeFont) return s;
+                return s
                     .replace(/č/g, 'c').replace(/Č/g, 'C')
                     .replace(/ć/g, 'c').replace(/Ć/g, 'C')
                     .replace(/ž/g, 'z').replace(/Ž/g, 'Z')
                     .replace(/š/g, 's').replace(/Š/g, 'S')
-                    .replace(/đ/g, 'dj').replace(/Đ/g, 'Dj');
+                    .replace(/đ/g, 'd').replace(/Đ/g, 'D');
+            };
 
-                const tableRows = state.members.map(m => [
-                    m.id,
-                    cleanHr(m.name),
-                    m.phone,
-                    cleanHr(m.package),
-                    `${m.price} EUR`,
-                    m.validUntil.split('-').reverse().join('.') + '.',
-                    m.paid ? 'PLACENO' : 'NEPLACENO'
-                ]);
+            // Minimalistički Light dizajn zaglavlja
+            doc.setFillColor(250, 251, 252);
+            doc.rect(0, 0, pageWidth, 42, 'F');
+            doc.setDrawColor(184, 242, 39);
+            doc.setLineWidth(1.2);
+            doc.line(14, 38, pageWidth - 14, 38);
 
-                doc.autoTable({
-                    startY: 56,
-                    head: [['ID', 'IME I PREZIME', 'TELEFON', 'PAKET', 'IZNOS', 'VRIJEDI DO', 'STATUS']],
-                    body: tableRows,
-                    theme: 'plain',
-                    styles: {
-                        fontSize: 8.5,
-                        cellPadding: { top: 3.5, right: 3, bottom: 3.5, left: 3 },
-                        textColor: [31, 41, 55],
-                        lineColor: [235, 238, 242],
-                        lineWidth: { bottom: 0.3 }
-                    },
-                    headStyles: {
-                        fillColor: [243, 244, 246],
-                        textColor: [17, 24, 39],
-                        fontStyle: 'bold',
-                        fontSize: 7.5,
-                        lineColor: [184, 242, 39],
-                        lineWidth: { bottom: 1 }
-                    },
-                    alternateRowStyles: {
-                        fillColor: [252, 252, 253]
-                    },
-                    didParseCell: function (data) {
-                        if (data.section === 'body' && data.column.index === 6) {
-                            if (data.cell.raw === 'PLACENO') {
-                                data.cell.styles.textColor = [16, 145, 80];
-                                data.cell.styles.fontStyle = 'bold';
-                            } else {
-                                data.cell.styles.textColor = [215, 45, 65];
-                                data.cell.styles.fontStyle = 'bold';
-                            }
-                        }
-                    }
-                });
+            doc.setTextColor(17, 24, 39);
+            doc.setFont(activeFont, 'bold');
+            doc.setFontSize(18);
+            doc.text('CROSSSPORT DELNICE', 14, 18);
 
-                // Minimalističko podnožje stranice
-                const pageHeight = doc.internal.pageSize.height;
-                doc.setDrawColor(229, 231, 235);
-                doc.line(14, pageHeight - 14, 196, pageHeight - 14);
-                doc.setFontSize(7.5);
-                doc.setTextColor(156, 163, 175);
-                doc.text('Crossport Delnice • Trening • Snaga • Zajednica', 14, pageHeight - 9);
-                doc.text('Stranica 1', 196, pageHeight - 9, { align: 'right' });
+            doc.setFont(activeFont, 'normal');
+            doc.setFontSize(9.5);
+            doc.setTextColor(100, 116, 139);
+            doc.text(txt('Evidencija članova i članarina • Minimalistički izvještaj'), 14, 25);
+            doc.text(`Datum ispisa: ${new Date().toLocaleDateString('hr-HR')}`, 14, 31);
 
-                const dateStamp = now.toISOString().split('T')[0];
-                doc.save(`Crossport_Delnice_Clanovi_${dateStamp}.pdf`);
-                showToast('Minimalistički PDF izvještaj je uspješno preuzet!');
-            } catch (err) {
-                showToast('Greška pri generiranju PDF dokumenta.');
-            }
+            const paidCount = state.members.filter(m => m.paid).length;
+            const revenue = state.members.filter(m => m.paid).reduce((s, m) => s + Number(m.price || 0), 0);
+
+            doc.setFontSize(9);
+            doc.setTextColor(30, 41, 59);
+            doc.text(txt(`Ukupno: ${state.members.length}   |   Plaćeno: ${paidCount}   |   Neplaćeno: ${state.members.length - paidCount}   |   Prihod: ${revenue} EUR`), 14, 48);
+
+            const colDefs = {
+                id: { header: 'ID', get: m => txt(m.id || '-') },
+                firstName: { header: 'Ime', get: m => txt((m.name || '').trim().split(/\s+/)[0] || '-') },
+                lastName: { header: 'Prezime', get: m => txt((m.name || '').trim().split(/\s+/).slice(1).join(' ') || '-') },
+                oib: { header: 'OIB', get: m => txt(m.oib || '-') },
+                phone: { header: 'Telefon', get: m => txt(m.phone || '-') },
+                email: { header: 'E-mail', get: m => txt(m.email || '-') },
+                address: { header: 'Adresa', get: m => txt(m.address || '-') },
+                package: { header: 'Paket', get: m => txt(m.package || '-') },
+                price: { header: 'Iznos', get: m => `${m.price} EUR` },
+                validUntil: { header: 'Vrijedi do', get: m => m.validUntil ? m.validUntil.split('-').reverse().join('.') : '-' },
+                status: { header: txt('Uplata članarine'), get: m => txt(m.paid ? 'PLAĆENO' : 'NEPLAĆENO') }
+            };
+
+            const activeDefs = selectedCols.map(k => colDefs[k]).filter(Boolean);
+            const tableHead = [activeDefs.map(d => d.header)];
+            const tableRows = state.members.map(m => activeDefs.map(d => d.get(m)));
+
+            doc.autoTable({
+                startY: 54,
+                head: tableHead,
+                body: tableRows,
+                theme: 'grid',
+                styles: { font: activeFont, fontSize: 8.5, cellPadding: 3, textColor: [30, 41, 59], lineColor: [226, 232, 240] },
+                headStyles: { font: activeFont, fillColor: [248, 250, 252], textColor: [15, 23, 42], fontStyle: 'bold', lineColor: [184, 242, 39], lineWidth: 0.4 },
+                alternateRowStyles: { fillColor: [252, 253, 255] }
+            });
+
+            doc.save(`crosssport-evidencija-${new Date().toISOString().split('T')[0]}.pdf`);
+            showToast('Minimalistički Light PDF izvještaj je preuzet!');
         }
 
-        // ==================== IZVOZ TERMINA U KALENDAR (GOOGLE & .ICS) ====================
-        function getClassDateTimes(cls) {
-            const timeMatch = cls.time.match(/(\d{1,2}):(\d{2})/);
-            const hours = timeMatch ? parseInt(timeMatch[1], 10) : 18;
-            const minutes = timeMatch ? parseInt(timeMatch[2], 10) : 0;
-
-            const durMatch = cls.duration.match(/(\d+)/);
-            const durationMins = durMatch ? parseInt(durMatch[1], 10) : 60;
-
-            const start = new Date();
-            if (cls.time.includes('(Sub)')) {
-                const daysUntilSat = (6 - start.getDay() + 7) % 7;
-                start.setDate(start.getDate() + daysUntilSat);
-            } else if (cls.time.includes('(Pet)')) {
-                const daysUntilFri = (5 - start.getDay() + 7) % 7;
-                start.setDate(start.getDate() + daysUntilFri);
-            }
-            start.setHours(hours, minutes, 0, 0);
-
-            const end = new Date(start.getTime() + durationMins * 60000);
-            return { start, end };
+        function exportFullBackup() {
+            const backupPayload = {
+                app: 'CrossSport Delnice',
+                exportedAt: new Date().toISOString(),
+                members: state.members,
+                classes: state.classes,
+                goals: state.goals,
+                messages: state.messages,
+                occupancyCount: state.occupancyCount
+            };
+            const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: 'application/json' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `crosssport-full-backup-${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+            showToast('Potpuni backup aplikacije (JSON) je preuzet!');
         }
 
-        function formatCalendarUTC(date) {
-            return date.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+        function importFullBackup(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (Array.isArray(data.members)) state.members = data.members;
+                    if (Array.isArray(data.classes)) state.classes = data.classes;
+                    if (Array.isArray(data.goals)) state.goals = data.goals;
+                    if (Array.isArray(data.messages)) state.messages = data.messages;
+                    if (typeof data.occupancyCount === 'number') state.occupancyCount = data.occupancyCount;
+                    saveState();
+                    renderAll();
+                    showToast('Backup je uspješno vraćen u aplikaciju!');
+                } catch (err) {
+                    showToast('Neispravna backup datoteka.');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
         }
 
+        // ==================== KALENDAR IZVOZ (.ICS & GOOGLE CALENDAR) ====================
         function openCalendarModal(classId) {
             const cls = state.classes.find(c => c.id === classId);
             if (!cls) return;
 
-            const { start, end } = getClassDateTimes(cls);
-            const startStr = formatCalendarUTC(start);
-            const endStr = formatCalendarUTC(end);
-
-            const title = `Crossport Delnice: ${cls.title}`;
-            const location = `Crossport Delnice (${cls.hall}), Supilova ulica, 51300 Delnice`;
-            const description = `Grupni trening: ${cls.title} | Trener: ${cls.trainer} | Trajanje: ${cls.duration}`;
-
             document.getElementById('cal-modal-title').textContent = cls.title;
             document.getElementById('cal-modal-meta').textContent = `${cls.time} • ${cls.duration} • ${cls.hall} (${cls.trainer})`;
 
-            // Google Calendar URL
-            const googleUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${startStr}/${endStr}&details=${encodeURIComponent(description)}&location=${encodeURIComponent(location)}`;
-            document.getElementById('cal-google-link').href = googleUrl;
+            const now = new Date();
+            const yyyy = now.getFullYear();
+            const mm = String(now.getMonth() + 1).padStart(2, '0');
+            const dd = String(now.getDate()).padStart(2, '0');
+            const timeMatch = cls.time.match(/(\d{2}):(\d{2})/);
+            const hh = timeMatch ? timeMatch[1] : '18';
+            const min = timeMatch ? timeMatch[2] : '00';
+            const endHh = String(Math.min(23, Number(hh) + 1)).padStart(2, '0');
 
-            // .ICS preuzimanje (Apple Calendar, Outlook, Android)
-            const icsBtn = document.getElementById('cal-ics-btn');
-            icsBtn.onclick = () => {
-                downloadICSFile(cls, startStr, endStr, title, description, location);
+            const startIso = `${yyyy}${mm}${dd}T${hh}${min}00`;
+            const endIso = `${yyyy}${mm}${dd}T${endHh}${min}00`;
+            const details = encodeURIComponent(`Trener: ${cls.trainer} | Dvorana: ${cls.hall} | CrossSport Delnice`);
+            const location = encodeURIComponent('CrossSport Delnice, Supilova ulica, 51300 Delnice');
+
+            document.getElementById('cal-google-link').href =
+                `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(cls.title + ' - CrossSport Delnice')}&dates=${startIso}/${endIso}&details=${details}&location=${location}`;
+
+            document.getElementById('cal-ics-btn').onclick = () => {
+                downloadICSFile(cls, startIso, endIso);
                 closeCalendarModal();
             };
 
@@ -2930,198 +2924,38 @@
             document.getElementById('calendar-export-modal').classList.add('hidden');
         }
 
-        function downloadICSFile(cls, startStr, endStr, title, description, location) {
-            const stamp = formatCalendarUTC(new Date());
+        function downloadICSFile(cls, startIso, endIso) {
             const icsContent = [
                 'BEGIN:VCALENDAR',
                 'VERSION:2.0',
-                'PRODID:-//Crossport Delnice//Fitness App//HR',
+                'PRODID:-//CrossSport Delnice//WebApp//HR',
                 'BEGIN:VEVENT',
-                `UID:${cls.id}-${Date.now()}@crossport-delnice.hr`,
-                `DTSTAMP:${stamp}`,
-                `DTSTART:${startStr}`,
-                `DTEND:${endStr}`,
-                `SUMMARY:${title}`,
-                `DESCRIPTION:${description}`,
-                `LOCATION:${location}`,
+                `UID:${cls.id}-${Date.now()}@crosssport-delnice.hr`,
+                `DTSTAMP:${startIso}Z`,
+                `DTSTART:${startIso}`,
+                `DTEND:${endIso}`,
+                `SUMMARY:${cls.title} - CrossSport Delnice`,
+                `DESCRIPTION:Trener: ${cls.trainer} | ${cls.hall}`,
+                'LOCATION:CrossSport Delnice, Supilova ulica, 51300 Delnice',
                 'END:VEVENT',
                 'END:VCALENDAR'
             ].join('\r\n');
 
             const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
             const link = document.createElement('a');
-            link.href = url;
-            link.download = `Crossport_${cls.title.replace(/\s+/g, '_')}.ics`;
-            document.body.appendChild(link);
+            link.href = URL.createObjectURL(blob);
+            link.download = `${cls.title.toLowerCase().replace(/\s+/g, '-')}.ics`;
             link.click();
-            document.body.removeChild(link);
-            URL.revokeObjectURL(url);
-            showToast(`Preuzeta .ICS datoteka za termin: ${cls.title}`);
+            showToast(`Kalendar pozivnica (.ics) preuzeta za: ${cls.title}`);
         }
 
-        // ==================== SLANJE PORUKA ====================
-        let savedLinkRange = null;
+        // ==================== PORUKE, RICH TEXT EDITOR I INBOX ====================
         let currentMsgFontSize = 13;
-
-        function changeMessageFontSize(delta) {
-            const editor = document.getElementById('msg-body');
-            if (!editor) return;
-            editor.focus();
-
-            const sel = window.getSelection();
-            if (sel && !sel.isCollapsed && editor.contains(sel.anchorNode)) {
-                const currentSize = parseInt(window.getComputedStyle(sel.anchorNode.parentElement).fontSize, 10) || currentMsgFontSize;
-                const nextSize = Math.min(24, Math.max(10, currentSize + delta * 2));
-                document.execCommand('fontSize', false, '4');
-                editor.querySelectorAll('font[size="4"]').forEach(el => {
-                    el.removeAttribute('size');
-                    el.style.fontSize = `${nextSize}px`;
-                });
-            } else {
-                currentMsgFontSize = Math.min(24, Math.max(10, currentMsgFontSize + delta * 2));
-                editor.style.fontSize = `${currentMsgFontSize}px`;
-            }
-        }
-
-        function formatMessageText(type) {
-            const editor = document.getElementById('msg-body');
-            if (!editor) return;
-            editor.focus();
-
-            if (type === 'bold') {
-                document.execCommand('bold', false, null);
-            } else if (type === 'italic') {
-                document.execCommand('italic', false, null);
-            } else if (type === 'list') {
-                document.execCommand('insertUnorderedList', false, null);
-            }
-        }
-
-        function toggleLinkInputBar(forceState) {
-            const linkBar = document.getElementById('msg-link-bar');
-            const editor = document.getElementById('msg-body');
-            if (!linkBar || !editor) return;
-
-            const shouldShow = typeof forceState === 'boolean' ? forceState : linkBar.classList.contains('hidden');
-            if (shouldShow) {
-                const sel = window.getSelection();
-                if (sel && sel.rangeCount > 0 && editor.contains(sel.anchorNode)) {
-                    savedLinkRange = sel.getRangeAt(0).cloneRange();
-                } else {
-                    savedLinkRange = null;
-                }
-                linkBar.classList.remove('hidden');
-                const urlInput = document.getElementById('msg-link-url');
-                urlInput.value = 'https://';
-                urlInput.focus();
-            } else {
-                linkBar.classList.add('hidden');
-                savedLinkRange = null;
-            }
-        }
-
-        function applyMessageLink() {
-            const editor = document.getElementById('msg-body');
-            const urlInput = document.getElementById('msg-link-url');
-            const url = urlInput.value.trim();
-            if (!url || url === 'https://') {
-                toggleLinkInputBar(false);
-                return;
-            }
-
-            editor.focus();
-            const sel = window.getSelection();
-            if (savedLinkRange) {
-                sel.removeAllRanges();
-                sel.addRange(savedLinkRange);
-            }
-
-            if (sel && !sel.isCollapsed) {
-                document.execCommand('createLink', false, url);
-            } else {
-                const a = document.createElement('a');
-                a.href = url;
-                a.target = '_blank';
-                a.rel = 'noopener noreferrer';
-                a.textContent = url;
-                if (sel && sel.rangeCount > 0) {
-                    const range = sel.getRangeAt(0);
-                    range.insertNode(a);
-                    range.setStartAfter(a);
-                    range.collapse(true);
-                    sel.removeAllRanges();
-                    sel.addRange(range);
-                } else {
-                    editor.appendChild(a);
-                }
-            }
-            toggleLinkInputBar(false);
-        }
-
-        function insertMessageEmoji(emoji) {
-            const editor = document.getElementById('msg-body');
-            if (!editor) return;
-            editor.focus();
-            document.execCommand('insertText', false, emoji);
-        }
-
-        function toggleMessageScheduleFields() {
-            const isScheduled = document.getElementById('msg-schedule-toggle').checked;
-            const fields = document.getElementById('msg-schedule-fields');
-            const submitLabel = document.getElementById('msg-submit-label');
-
-            if (isScheduled) {
-                fields.classList.remove('hidden');
-                const dateInput = document.getElementById('msg-schedule-date');
-                if (!dateInput.value) {
-                    const tomorrow = new Date();
-                    tomorrow.setDate(tomorrow.getDate() + 1);
-                    dateInput.value = tomorrow.toISOString().split('T')[0];
-                }
-                submitLabel.textContent = 'Zakaži slanje';
-            } else {
-                fields.classList.add('hidden');
-                submitLabel.textContent = 'Pošalji poruku';
-            }
-        }
-
-        function cancelScheduledMessage(msgId) {
-            state.messages = state.messages.filter(m => m.id !== msgId);
-            saveState();
-            renderSentMessages();
-            showToast('Zakazano slanje poruke je otkazano.');
-        }
-
-        function checkScheduledMessages() {
-            const now = new Date();
-            let hasUpdates = false;
-
-            state.messages.forEach(msg => {
-                if (msg.status === 'scheduled' && msg.scheduledTimestamp && now.getTime() >= msg.scheduledTimestamp) {
-                    msg.status = 'sent';
-                    msg.senderCopy = true;
-                    msg.read = false;
-                    msg.time = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-                    hasUpdates = true;
-                    showToast(`Automatski poslana poruka: "${msg.subject}" (kontrolna kopija stigla pošiljaocu ${msg.sender}).`);
-                }
-            });
-
-            if (hasUpdates) {
-                saveState();
-                renderSentMessages();
-                updateMessageBadge();
-                if (!document.getElementById('inbox-modal').classList.contains('hidden')) {
-                    renderInboxMessages();
-                }
-            }
-        }
 
         function updateMessageBadge() {
             const badge = document.getElementById('msg-unread-badge');
             if (!badge) return;
-            const unreadCount = state.messages.filter(m => m.status === 'sent' && !m.read).length;
+            const unreadCount = state.messages.filter(m => !m.read && m.status !== 'scheduled').length;
             if (unreadCount > 0) {
                 badge.textContent = unreadCount;
                 badge.classList.remove('hidden');
@@ -3140,86 +2974,51 @@
             document.getElementById('inbox-modal').classList.add('hidden');
         }
 
-        function toggleReadInboxMessage(msgId) {
-            const msg = state.messages.find(m => m.id === msgId);
-            if (!msg) return;
-            msg.expanded = !msg.expanded;
-            if (!msg.read) {
-                msg.read = true;
-                saveState();
-                updateMessageBadge();
-            }
-            renderInboxMessages();
-            lucide.createIcons();
-        }
-
         function renderInboxMessages() {
-            const listEl = document.getElementById('inbox-messages-list');
-            if (!listEl) return;
+            const container = document.getElementById('inbox-messages-list');
+            if (!container) return;
 
             if (state.messages.length === 0) {
-                listEl.innerHTML = `
-                    <div class="p-8 text-center rounded-2xl bg-brand-dark/60 border border-brand-border/60">
-                        <i data-lucide="inbox" class="w-8 h-8 text-brand-muted mx-auto mb-2"></i>
-                        <div class="text-xs font-semibold text-white">Nema novih poruka</div>
-                        <p class="text-[11px] text-brand-muted mt-1">Sve poslane i primljene poruke pojavit će se ovdje.</p>
-                    </div>
-                `;
+                container.innerHTML = `<div class="p-6 text-center text-xs text-brand-muted bg-brand-dark/60 rounded-2xl border border-brand-border/60">Trenutno nema poruka u sandučiću.</div>`;
                 return;
             }
 
-            listEl.innerHTML = state.messages.map(msg => {
-                const isScheduled = msg.status === 'scheduled';
-                const isUnread = !isScheduled && !msg.read;
-                return `
-                    <div onclick="toggleReadInboxMessage(${msg.id})"
-                         class="p-3.5 rounded-2xl bg-brand-dark/80 hover:bg-brand-dark border ${isUnread ? 'border-brand-lime/60' : 'border-brand-border/70'} transition cursor-pointer">
-                        <div class="flex items-start justify-between gap-2">
-                            <div class="flex items-center gap-2 min-w-0">
-                                ${isUnread ? '<span class="w-2 h-2 rounded-full bg-brand-lime shrink-0"></span>' : ''}
-                                <span class="text-xs font-bold text-white truncate">${msg.subject}</span>
-                            </div>
-                            <span class="text-[10px] text-brand-muted shrink-0">${msg.time}</span>
+            container.innerHTML = state.messages.map(msg => `
+                <div onclick="readInboxMessage(${msg.id})" class="p-3.5 rounded-2xl border transition cursor-pointer ${
+                    !msg.read ? 'bg-brand-dark border-brand-lime/50' : 'bg-brand-dark/50 border-brand-border/60 hover:border-brand-border'
+                }">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 min-w-0">
+                            ${!msg.read ? `<span class="w-2 h-2 rounded-full bg-brand-lime shrink-0"></span>` : ''}
+                            <span class="text-xs font-bold text-white truncate">${msg.subject || 'Bez naslova'}</span>
                         </div>
-                        <div class="flex items-center justify-between text-[11px] text-brand-muted mt-1">
-                            <span>Od: <span class="text-gray-300">${msg.sender || state.username}</span> → Za: <span class="text-gray-300">${msg.recipient.split(' (')[0]}</span></span>
-                            <span class="text-[10px] ${isScheduled ? 'text-amber-400' : 'text-brand-lime'} font-semibold">
-                                ${isScheduled ? '⏰ Zakazano' : (msg.expanded ? 'Sakrij ▲' : 'Pročitaj ▼')}
-                            </span>
-                        </div>
-                        <div class="mt-2 pt-2 border-t border-brand-border/50 text-gray-200 break-words ${msg.expanded ? '' : 'line-clamp-1 text-xs text-gray-400'}">
-                            ${msg.body}
-                        </div>
-                        ${msg.expanded && !isScheduled ? `
-                            <div class="mt-2 text-[10px] text-emerald-400 flex items-center gap-1">
-                                <span>📩 Kontrolna kopija dostavljena pošiljaocu (${msg.sender || state.username})</span>
-                            </div>
-                        ` : ''}
+                        <span class="text-[10px] text-brand-muted shrink-0">${msg.time}</span>
                     </div>
-                `;
-            }).join('');
+                    <div class="text-[11px] text-brand-lime/90 mt-0.5">Za: ${msg.recipient} ${msg.status === 'scheduled' ? '(Zakazano)' : '(Kontrolna kopija)'}</div>
+                    <div class="text-xs text-gray-300 mt-2 leading-relaxed border-t border-brand-border/50 pt-2">${msg.body}</div>
+                </div>
+            `).join('');
         }
 
-        function openMessageModal(recipient = 'Darko Pirc (Vlasnik & Glavni trener)', defaultSubject = '') {
-            const modal = document.getElementById('message-modal');
-            const selectEl = document.getElementById('msg-recipient');
-            const subjectEl = document.getElementById('msg-subject');
-            const bodyEl = document.getElementById('msg-body');
-            const scheduleToggle = document.getElementById('msg-schedule-toggle');
-            if (selectEl) selectEl.value = recipient;
-            if (subjectEl) subjectEl.value = defaultSubject;
-            if (bodyEl) {
-                bodyEl.innerHTML = '';
-                currentMsgFontSize = 13;
-                bodyEl.style.fontSize = '13px';
+        function readInboxMessage(msgId) {
+            const msg = state.messages.find(m => m.id === msgId);
+            if (!msg) return;
+            msg.read = true;
+            saveState();
+            updateMessageBadge();
+            renderInboxMessages();
+        }
+
+        function openMessageModal(recipient = 'Svi članovi (Grupna poruka / Obavijest)', subject = '') {
+            const select = document.getElementById('msg-recipient');
+            if (select && [...select.options].some(o => o.value === recipient)) {
+                select.value = recipient;
             }
-            toggleLinkInputBar(false);
-            if (scheduleToggle) {
-                scheduleToggle.checked = false;
-                toggleMessageScheduleFields();
-            }
-            renderSentMessages();
-            modal.classList.remove('hidden');
+            const subjInput = document.getElementById('msg-subject');
+            if (subjInput && subject) subjInput.value = subject;
+
+            renderSentMessagesHistory();
+            document.getElementById('message-modal').classList.remove('hidden');
             lucide.createIcons();
         }
 
@@ -3227,43 +3026,162 @@
             document.getElementById('message-modal').classList.add('hidden');
         }
 
-        function renderSentMessages() {
-            const historyBox = document.getElementById('sent-messages-history');
-            const listEl = document.getElementById('sent-messages-list');
-            if (!historyBox || !listEl) return;
+        function renderSentMessagesHistory() {
+            const wrapper = document.getElementById('sent-messages-history');
+            const list = document.getElementById('sent-messages-list');
+            if (!wrapper || !list) return;
 
             if (state.messages.length === 0) {
-                historyBox.classList.add('hidden');
+                wrapper.classList.add('hidden');
                 return;
             }
-
-            historyBox.classList.remove('hidden');
-            listEl.innerHTML = state.messages.slice(0, 5).map(msg => {
-                const isScheduled = msg.status === 'scheduled';
-                return `
-                    <div class="p-2.5 rounded-lg bg-brand-dark/80 border ${isScheduled ? 'border-amber-500/40' : 'border-brand-border/60'} text-[11px]">
-                        <div class="flex justify-between items-center gap-2">
-                            <span class="${isScheduled ? 'text-amber-400' : 'text-brand-lime'} font-semibold truncate">
-                                ${isScheduled ? '⏰ Zakazano' : '✓ Poslano'} • ${msg.recipient.split(' (')[0]}
-                            </span>
-                            <div class="flex items-center gap-1.5 shrink-0">
-                                <span class="text-brand-muted font-normal">${msg.time}</span>
-                                ${isScheduled ? `<button type="button" onclick="cancelScheduledMessage(${msg.id})" class="text-rose-400 hover:underline text-[10px] cursor-pointer">Otkaži</button>` : ''}
-                            </div>
-                        </div>
-                        <div class="text-white font-medium truncate mt-0.5">${msg.subject}</div>
-                        <div class="text-gray-300 mt-1 line-clamp-2 break-words">${msg.body}</div>
-                        <div class="text-[10px] text-emerald-400/90 mt-1 flex items-center gap-1">
-                            <span>📩 Kontrolna kopija dostavljena pošiljaocu (${msg.sender || state.username})</span>
-                        </div>
+            wrapper.classList.remove('hidden');
+            list.innerHTML = state.messages.slice(0, 4).map(m => `
+                <div class="p-2 rounded-xl bg-brand-dark/80 border border-brand-border/60 flex items-center justify-between gap-2 text-[11px]">
+                    <div class="truncate">
+                        <span class="font-semibold text-white">${m.subject}</span>
+                        <span class="text-brand-muted ml-1">→ ${m.recipient.split(' (')[0]}</span>
                     </div>
-                `;
-            }).join('');
+                    <span class="shrink-0 px-2 py-0.5 rounded ${m.status === 'scheduled' ? 'bg-amber-500/15 text-amber-300' : 'bg-brand-lime/15 text-brand-lime'} text-[10px]">
+                        ${m.status === 'scheduled' ? 'Zakazano ' + m.time : 'Poslano ' + m.time}
+                    </span>
+                </div>
+            `).join('');
+        }
+
+        function formatMessageText(cmd) {
+            const editor = document.getElementById('msg-body');
+            if (!editor) return;
+            editor.focus();
+            if (cmd === 'bold') document.execCommand('bold', false, null);
+            if (cmd === 'italic') document.execCommand('italic', false, null);
+            if (cmd === 'list') document.execCommand('insertUnorderedList', false, null);
+        }
+
+        function changeMessageFontSize(delta) {
+            const editor = document.getElementById('msg-body');
+            if (!editor) return;
+            currentMsgFontSize = Math.min(22, Math.max(11, currentMsgFontSize + delta));
+            editor.style.fontSize = `${currentMsgFontSize}px`;
+            editor.focus();
+        }
+
+        function toggleLinkInputBar(forceState) {
+            const bar = document.getElementById('msg-link-bar');
+            if (!bar) return;
+            if (typeof forceState === 'boolean') {
+                bar.classList.toggle('hidden', !forceState);
+            } else {
+                bar.classList.toggle('hidden');
+            }
+        }
+
+        function applyMessageLink() {
+            const url = document.getElementById('msg-link-url').value.trim();
+            const editor = document.getElementById('msg-body');
+            if (!url || !editor) return;
+            editor.focus();
+            const sel = window.getSelection();
+            if (sel && sel.toString().length > 0) {
+                document.execCommand('createLink', false, url);
+            } else {
+                document.execCommand('insertHTML', false, `<a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>`);
+            }
+            document.getElementById('msg-link-url').value = '';
+            toggleLinkInputBar(false);
+        }
+
+        function insertMessageEmoji(emoji) {
+            const editor = document.getElementById('msg-body');
+            if (!editor) return;
+            editor.focus();
+            document.execCommand('insertText', false, emoji);
+        }
+
+        function toggleMessageScheduleFields() {
+            const checked = document.getElementById('msg-schedule-toggle').checked;
+            const fields = document.getElementById('msg-schedule-fields');
+            const label = document.getElementById('msg-submit-label');
+            if (fields) fields.classList.toggle('hidden', !checked);
+            if (label) label.textContent = checked ? 'Zakaži slanje' : 'Pošalji poruku';
+        }
+
+        function checkScheduledMessages() {
+            const now = Date.now();
+            let updated = false;
+            state.messages.forEach(msg => {
+                if (msg.status === 'scheduled' && msg.scheduledTimestamp && now >= msg.scheduledTimestamp) {
+                    msg.status = 'sent';
+                    msg.read = false;
+                    updated = true;
+                    showToast(`Zakazana poruka "${msg.subject}" je automatski poslana!`);
+                }
+            });
+            if (updated) {
+                saveState();
+                updateMessageBadge();
+                renderSentMessagesHistory();
+            }
         }
 
         // ==================== DIGITALNA AKREDITACIJA (QR KOD) ====================
+        function isMemberActiveForCurrentMonth(member) {
+            if (!member) return false;
+            const now = new Date();
+            const year = now.getFullYear();
+            const monthIdx = now.getMonth();
+            if (member.paymentHistory && Array.isArray(member.paymentHistory[year])) {
+                return Boolean(member.paymentHistory[year][monthIdx]);
+            }
+            return Boolean(member.paid);
+        }
+
+        function updateMembershipCardStatus() {
+            const currentMember = state.members.find(m => m.name === state.username) || state.members[0];
+            if (!currentMember) return;
+
+            const isActive = isMemberActiveForCurrentMonth(currentMember);
+            const cardBox = document.getElementById('membership-card-box');
+            const cardBadge = document.getElementById('membership-card-badge');
+            const cardId = document.getElementById('card-member-id');
+            const cardExpiry = document.getElementById('card-member-expiry');
+            const cardQrIcon = document.getElementById('card-member-qr-icon');
+
+            if (cardId) {
+                cardId.textContent = `ID: ${currentMember.id}`;
+                cardId.className = isActive ? 'text-brand-lime font-semibold' : 'text-rose-400 font-semibold';
+            }
+            if (cardBadge) {
+                cardBadge.textContent = isActive ? 'AKTIVNO' : 'NEAKTIVAN';
+                cardBadge.className = isActive
+                    ? 'px-3 py-1 rounded-full bg-brand-lime text-black text-xs font-extrabold uppercase'
+                    : 'px-3 py-1 rounded-full bg-rose-500 text-white text-xs font-extrabold uppercase';
+            }
+            if (cardBox) {
+                cardBox.className = isActive
+                    ? 'lg:col-span-1 bg-gradient-to-br from-[#1b2430] to-[#0f141b] border border-brand-lime/40 hover:border-brand-lime rounded-3xl p-6 flex flex-col justify-between shadow-xl cursor-pointer transition group'
+                    : 'lg:col-span-1 bg-gradient-to-br from-[#1b2430] to-[#0f141b] border border-rose-500/50 hover:border-rose-500 rounded-3xl p-6 flex flex-col justify-between shadow-xl cursor-pointer transition group';
+            }
+            if (cardExpiry) {
+                if (isActive && currentMember.validUntil) {
+                    cardExpiry.textContent = `Vrijedi do: ${currentMember.validUntil.split('-').reverse().join('.')}.`;
+                    cardExpiry.className = 'text-[11px] text-brand-lime mt-1';
+                } else {
+                    cardExpiry.textContent = 'Članarina za tekući mjesec nije podmirena';
+                    cardExpiry.className = 'text-[11px] text-rose-400 font-semibold mt-1';
+                }
+            }
+            if (cardQrIcon) {
+                cardQrIcon.className = isActive
+                    ? 'w-12 h-12 text-brand-lime group-hover:scale-105 transition'
+                    : 'w-12 h-12 text-rose-400 group-hover:scale-105 transition';
+            }
+        }
+
         function openAccreditationModal() {
             const modal = document.getElementById('accreditation-modal');
+            const frameEl = document.getElementById('accreditation-card-frame');
+            const statusBadgeEl = document.getElementById('accreditation-status-badge');
             const nameEl = document.getElementById('accreditation-member-name');
             const idEl = document.getElementById('accreditation-member-id');
             const pkgEl = document.getElementById('accreditation-member-package');
@@ -3274,14 +3192,41 @@
                 id: 'M-101',
                 name: state.username,
                 package: 'Grupni treninzi',
-                validUntil: '2026-12-15'
+                validUntil: '2026-12-15',
+                paid: true
             };
 
+            const isActive = isMemberActiveForCurrentMonth(currentMember);
+
+            if (frameEl) {
+                frameEl.className = isActive
+                    ? 'relative w-full max-w-[340px] bg-gradient-to-b from-[#1a222d] to-[#11161d] border border-brand-lime/50 rounded-3xl p-6 shadow-2xl animate-fade-in overflow-hidden'
+                    : 'relative w-full max-w-[340px] bg-gradient-to-b from-[#1a222d] to-[#11161d] border border-rose-500/60 rounded-3xl p-6 shadow-2xl animate-fade-in overflow-hidden';
+            }
+
+            if (statusBadgeEl) {
+                statusBadgeEl.textContent = isActive ? 'AKTIVNO' : 'NEAKTIVAN';
+                statusBadgeEl.className = isActive
+                    ? 'px-3 py-1 rounded-full bg-brand-lime text-black text-[11px] font-extrabold uppercase tracking-wider'
+                    : 'px-3 py-1 rounded-full bg-rose-500 text-white text-[11px] font-extrabold uppercase tracking-wider';
+            }
+
             if (nameEl) nameEl.textContent = currentMember.name;
-            if (idEl) idEl.textContent = `ID ČLANA: ${currentMember.id}`;
+            if (idEl) {
+                idEl.textContent = `ID ČLANA: ${currentMember.id}`;
+                idEl.className = isActive
+                    ? 'inline-block px-2.5 py-0.5 rounded-md bg-brand-dark border border-brand-border text-[11px] font-mono font-bold text-brand-lime mb-1.5'
+                    : 'inline-block px-2.5 py-0.5 rounded-md bg-rose-500/15 border border-rose-500/40 text-[11px] font-mono font-bold text-rose-400 mb-1.5';
+            }
             if (pkgEl) pkgEl.textContent = currentMember.package;
-            if (expiryEl && currentMember.validUntil) {
-                expiryEl.textContent = currentMember.validUntil.split('-').reverse().join('.') + '.';
+            if (expiryEl) {
+                if (isActive && currentMember.validUntil) {
+                    expiryEl.textContent = currentMember.validUntil.split('-').reverse().join('.') + '.';
+                    expiryEl.className = 'font-bold text-brand-lime';
+                } else {
+                    expiryEl.textContent = 'Neplaćeno za ovaj mjesec';
+                    expiryEl.className = 'font-bold text-rose-400';
+                }
             }
 
             if (qrContainer) {
@@ -3409,6 +3354,7 @@
                     const phone = document.getElementById('new-member-phone').value.trim();
                     const email = document.getElementById('new-member-email').value.trim();
                     const address = document.getElementById('new-member-address').value.trim();
+                    const oib = document.getElementById('new-member-oib').value.trim();
                     const [pkgName, pkgPrice] = document.getElementById('new-member-package').value.split('|');
                     const validUntil = document.getElementById('new-member-expiry').value;
                     const paid = document.getElementById('new-member-paid').value === 'true';
@@ -3420,6 +3366,7 @@
                     state.members.unshift({
                         id: newId,
                         name,
+                        oib,
                         phone,
                         email,
                         address,
@@ -3428,6 +3375,7 @@
                         price: Number(pkgPrice),
                         validUntil,
                         paid,
+                        approved: true,
                         lastPayment: paid ? todayStr : '-'
                     });
 
