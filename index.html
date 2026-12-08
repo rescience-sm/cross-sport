@@ -8,6 +8,7 @@
     <link rel="manifest" href="./manifest.webmanifest">
     <link rel="icon" type="image/png" href="./icons/crosssport-192.png">
     <link rel="apple-touch-icon" href="./icons/crosssport-192.png">
+    <script src="./pwa.js?v=2"></script>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter & Montserrat -->
@@ -1629,13 +1630,13 @@
     <dialog id="pwa-install-help" aria-labelledby="pwa-install-title"
             class="w-[calc(100%-2rem)] max-w-sm rounded-2xl border border-brand-border bg-brand-card p-5 text-white">
         <h2 id="pwa-install-title" class="text-base font-bold">Instaliraj CrossSport</h2>
-        <p id="pwa-install-instructions" class="mt-2 text-sm text-brand-muted"></p>
-        <form method="dialog" class="mt-4 flex justify-end">
+        <p id="pwa-install-instructions" aria-live="polite" class="mt-2 text-sm text-brand-muted"></p>
+        <form method="dialog" class="mt-4 flex flex-wrap justify-end gap-2">
             <button type="submit" class="px-3 py-2 rounded-xl bg-brand-lime text-black font-bold text-xs">U redu</button>
+            <button type="button" id="pwa-install-now" class="px-3 py-2 rounded-xl bg-brand-lime text-black font-bold text-xs" hidden>Instaliraj sada</button>
         </form>
     </dialog>
 
-    <script defer src="./pwa.js"></script>
     <script type="module" src="./app.js"></script>
 </body>
 </html>
