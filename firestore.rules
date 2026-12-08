@@ -38,7 +38,11 @@ service cloud.firestore {
       allow update: if admin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
         'approved', 'name', 'phone', 'address', 'oib', 'birth', 'note', 'package', 'price', 'payments', 'plan', 'role'
       ]) && (request.resource.data.role == resource.data.role
-        || (resource.data.role == 'member' && request.resource.data.role == 'admin' && request.resource.data.approved == true));
+        || (!owner(uid) && (
+          (resource.data.role == 'member' && request.resource.data.role == 'admin' && request.resource.data.approved == true)
+          || (resource.data.role == 'admin' && request.resource.data.role == 'member'
+            && request.resource.data.approved == resource.data.approved)
+        )));
     }
 
     match /groups/{groupId} {

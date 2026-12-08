@@ -1,6 +1,6 @@
 import {
     auth, db, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged,
-    collection, doc, addDoc, getDocs, setDoc, updateDoc, onSnapshot, query, where,
+    collection, doc, addDoc, getDocs, getDocFromServer, getDocsFromServer, setDoc, updateDoc, onSnapshot, query, where,
     runTransaction, serverTimestamp, Timestamp
 } from './firebase.js';
 
@@ -33,6 +33,8 @@ let user, profile, profileStop, subscriptions = [], registering = false;
 let groups = [], sessions = [], bookings = [], notices = [], direct = [], contacts = [], sent = [];
 let personal = {}, occupancy = null, activeMember = null, historyYear, nextSession, qrHandled = false;
 let memberBookings = null, memberBookingsStop;
+let profileVerified = false, membersVerified = false;
+let refreshProfile;
 const busyButtons = new WeakSet();
 
 const isAdmin = () => profile?.role === 'admin';
@@ -165,6 +167,7 @@ function stopData() {
     memberBookings = null;
     groups = []; sessions = []; bookings = []; notices = []; direct = []; contacts = []; sent = [];
     personal = {}; occupancy = null; state.members = []; state.classes = []; activeMember = null;
+    membersVerified = false;
     for (const id of ['admin-members-tbody', 'inbox-messages-list', 'sent-messages-list', 'msg-recipient',
         'msg-body', 'training-fields', 'accreditation-qr-container', 'mh-months-grid', 'mh-bookings',
         'mh-member-name', 'mh-member-phone', 'mh-member-id', 'mh-validity', 'accreditation-member-name',
@@ -175,8 +178,8 @@ function stopData() {
     for (const input of $('progress-fields').querySelectorAll('input')) delete input.dataset.edited;
 }
 
-function watch(ref, handler) {
-    subscriptions.push(onSnapshot(ref, snapshot => {
+function watch(ref, handler, includeMetadataChanges = false) {
+    subscriptions.push(onSnapshot(ref, { includeMetadataChanges }, snapshot => {
         handler(snapshot);
         render();
     }, error => showToast(showError(error))));
@@ -193,11 +196,14 @@ function startData(uid) {
     watch(isAdmin() ? coll('contacts') : query(coll('contacts'), where('from', '==', uid)), snapshot => { contacts = rows(snapshot); });
     if (isAdmin()) {
         watch(coll('notifications'), snapshot => { sent = rows(snapshot); });
-        watch(coll('members'), snapshot => {
-            state.members = rows(snapshot);
-            if (!snapshot.metadata.fromCache) openQrProfile();
-        });
+        watch(coll('members'), receiveMembers, true);
     }
+}
+
+function receiveMembers(snapshot) {
+    membersVerified = !snapshot.metadata.fromCache;
+    state.members = rows(snapshot);
+    if (membersVerified) openQrProfile();
 }
 
 function watchUser(account) {
@@ -206,13 +212,18 @@ function watchUser(account) {
     stopData();
     user = account;
     profile = null;
+    profileVerified = false;
+    refreshProfile = null;
     qrHandled = false;
     showLogin(account ? 'Učitavanje računa…' : '');
     if (!account) {
         if (hadUser) resetLogin();
         return;
     }
-    profileStop = onSnapshot(memberRef(account.uid), snapshot => {
+    const ref = memberRef(account.uid);
+    const receiveProfile = snapshot => {
+        profileVerified = !snapshot.metadata.fromCache;
+        if (!snapshot.exists() && !profileVerified) return;
         const previousRole = profile?.role;
         const previousAccess = hasAccess();
         profile = snapshot.exists() ? { ...snapshot.data(), id: snapshot.id } : null;
@@ -239,6 +250,10 @@ function watchUser(account) {
             return;
         }
         if (!previousAccess || previousRole !== profile.role) {
+            if (previousRole === 'admin' && !isAdmin()) {
+                showLogin();
+                $('admin-properties-dropdown').classList.add('hidden');
+            }
             stopData();
             startData(account.uid);
             $('login-screen').classList.add('hidden');
@@ -250,7 +265,12 @@ function watchUser(account) {
             }
         }
         render();
-    }, error => showLogin(showError(error)));
+    };
+    profileStop = onSnapshot(ref, { includeMetadataChanges: true }, receiveProfile, error => showLogin(showError(error)));
+    refreshProfile = async () => {
+        const snapshot = await getDocFromServer(ref);
+        if (user === account && !profileVerified) receiveProfile(snapshot);
+    };
 }
 
 function resetLogin() {
@@ -470,6 +490,8 @@ function openMemberHistoryModal(id) {
         $('mh-edit-' + field).value = member[field] || '';
     }
     $('mh-edit-package').value = member.package + '|' + member.price;
+    $('mh-role-form').dataset.currentRole = member.role;
+    $('mh-role').value = member.role;
     resetPaymentForm();
     $('member-history-modal').classList.remove('hidden');
     renderPaymentHistory();
@@ -502,11 +524,18 @@ function renderPaymentHistory() {
     $('mh-member-name').textContent = member.name;
     $('mh-member-package').textContent = member.package + ' • ' + member.price + ' €/mj';
     $('mh-member-phone').textContent = [member.phone, member.address].filter(Boolean).join(' • ');
-    $('mh-validity').textContent = isActive(member) ? 'Aktivno do ' + displayDay(expiration(member)) :
-        member.approved ? 'Članarina neaktivna' : 'Čeka odobrenje';
+    const until = activeUntil(member);
+    $('mh-validity').textContent = !membersVerified || !navigator.onLine
+        ? 'Provjera članarine trenutačno nije dostupna.'
+        : until ? 'Aktivno do ' + displayDay(until) : member.approved ? 'Članarina neaktivna' : 'Čeka odobrenje';
     $('mh-pay-btn').disabled = !member.approved;
     $('mh-undo-btn').disabled = !payments.length;
-    $('mh-admin-btn').classList.toggle('hidden', member.id === user.uid || member.role === 'admin');
+    const roleForm = $('mh-role-form');
+    if (roleForm.dataset.currentRole !== member.role) {
+        roleForm.dataset.currentRole = member.role;
+        $('mh-role').value = member.role;
+    }
+    roleForm.classList.toggle('hidden', member.id === user.uid);
     const upcoming = state.classes.filter(session => memberBookings?.has(session.id));
     $('mh-bookings').textContent = !memberBookings ? 'Učitavanje rezervacija…' : upcoming.length
         ? upcoming.map(session => session.title + ' • ' + session.time).join(' | ')
@@ -542,11 +571,23 @@ function saveEditedMemberDetails(button) {
     }, 'Podaci su spremljeni.');
 }
 
-function grantAdmin(button) {
+function saveMemberRole(event) {
+    event.preventDefault();
     const member = isAdmin() && state.members.find(item => item.id === activeMember);
-    if (member && member.role !== 'admin' && confirm('Dodijeliti administratorski pristup za ' + member.name + '?')) {
-        act(button, () => updateDoc(memberRef(member.id), { role: 'admin', approved: true }), 'Dodijeljena je uloga administratora.');
-    }
+    const role = value('mh-role');
+    if (!member || member.id === user.uid || !['admin', 'member'].includes(role) || role === member.role) return;
+    const action = role === 'admin' ? 'Dodijeliti' : 'Ukinuti';
+    if (!confirm(action + ' administratorski pristup za ' + member.name + '?')) return;
+
+    const adminRef = memberRef(user.uid);
+    const targetRef = memberRef(member.id);
+    act(event.submitter, () => runTransaction(db, async transaction => {
+        const admin = (await transaction.get(adminRef)).data();
+        const target = (await transaction.get(targetRef)).data();
+        if (admin?.role !== 'admin') throw new Error('Tvoj račun više nema administratorski pristup.');
+        if (target?.role !== member.role) throw new Error('Uloga se u međuvremenu promijenila. Provjeri profil i pokušaj ponovno.');
+        transaction.update(targetRef, role === 'admin' ? { role, approved: true } : { role });
+    }), 'Uloga je spremljena.');
 }
 
 async function recordPayment(button, undo = false) {
@@ -587,21 +628,23 @@ async function recordPayment(button, undo = false) {
 }
 
 function renderCard() {
+    const verified = profileVerified && navigator.onLine;
     const until = activeUntil(profile);
-    const active = Boolean(until);
+    const active = verified && Boolean(until);
+    const status = !verified ? 'Provjera nedostupna' : active ? 'Aktivno' : 'Neaktivno';
     $('card-member-name').textContent = profile.name;
     $('card-member-id').textContent = 'ID: ' + memberCode(profile.id);
     $('card-package').textContent = profile.package;
-    $('card-member-expiry').textContent = active ? 'Vrijedi do ' + displayDay(until) : 'Članarina neaktivna';
+    $('card-member-expiry').textContent = active ? 'Vrijedi do ' + displayDay(until) : status;
     $('card-member-expiry').className = 'text-[11px] mt-1 ' + (active ? 'text-brand-lime' : 'text-rose-400');
     for (const id of ['membership-card-badge', 'accreditation-status-badge']) {
-        $(id).textContent = active ? 'AKTIVNO' : 'NEAKTIVNO';
+        $(id).textContent = status.toUpperCase();
         $(id).className = 'px-3 py-1 rounded-full text-xs font-extrabold ' + (active ? 'bg-brand-lime text-black' : 'bg-rose-500 text-white');
     }
     $('accreditation-member-id').textContent = 'ID ČLANA: ' + memberCode(profile.id);
     $('accreditation-member-name').textContent = profile.name;
     $('accreditation-member-package').textContent = profile.package;
-    $('accreditation-member-expiry').textContent = active ? displayDay(until) : 'Neaktivno';
+    $('accreditation-member-expiry').textContent = active ? displayDay(until) : status;
 }
 
 function openAccreditationModal() {
@@ -1058,6 +1101,7 @@ function copyRegistrationLink(button) {
 }
 
 function install() {
+    $('mh-role-form').addEventListener('submit', saveMemberRole);
     $('mh-payment-form').addEventListener('submit', event => {
         event.preventDefault();
         recordPayment(event.submitter);
@@ -1083,6 +1127,25 @@ function install() {
     if (new URLSearchParams(location.search).has('registracija')) switchAuthTab('register');
     installAuth();
     icons();
+    window.addEventListener('offline', () => {
+        profileVerified = false;
+        membersVerified = false;
+        if (hasAccess()) {
+            renderCard();
+            if (isAdmin() && activeMember) renderPaymentHistory();
+        }
+    });
+    window.addEventListener('online', () => {
+        refreshProfile?.().catch(() => {});
+        if (!isAdmin()) return;
+        const account = user;
+        getDocsFromServer(coll('members')).then(snapshot => {
+            if (user === account && isAdmin() && !membersVerified) {
+                receiveMembers(snapshot);
+                render();
+            }
+        }).catch(() => {});
+    });
     setInterval(() => {
         if (hasAccess()) {
             renderSchedule();
@@ -1510,7 +1573,7 @@ Object.assign(window, {
     switchAuthTab, logoutUser, navigateTo, toggleMobileSidebar, filterSchedule, toggleReservation,
     toggleNextForYou, openCalendarModal, closeCalendarModal, openAccreditationModal, closeAccreditationModal,
     setAdminFilter, approveMember, openMemberHistoryModal, closeMemberHistoryModal, changeMemberHistoryYear,
-    saveEditedMemberDetails, recordPayment, grantAdmin, openInboxModal, closeInboxModal, openMessageModal,
+    saveEditedMemberDetails, recordPayment, openInboxModal, closeInboxModal, openMessageModal,
     closeMessageModal, readMessage, formatMessageText, changeMessageFontSize, toggleLinkInputBar,
     applyMessageLink, insertMessageEmoji, toggleAdminPropertiesMenu, copyRegistrationLink, exportFullBackup,
     exportMembersCSV, openPdfOptionsModal, closePdfOptionsModal, confirmExportMembersPDF,

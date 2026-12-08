@@ -3,7 +3,7 @@ import {
     getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged
 } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import {
-    getFirestore, collection, doc, addDoc, getDocs, setDoc, updateDoc, onSnapshot,
+    getFirestore, collection, doc, addDoc, getDocs, getDocFromServer, getDocsFromServer, setDoc, updateDoc, onSnapshot,
     query, where, runTransaction, serverTimestamp, Timestamp
 } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 
@@ -21,7 +21,7 @@ export const db = getFirestore(app);
 
 export {
     createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged,
-    collection, doc, addDoc, getDocs, setDoc, updateDoc, onSnapshot,
+    collection, doc, addDoc, getDocs, getDocFromServer, getDocsFromServer, setDoc, updateDoc, onSnapshot,
     query, where, runTransaction, serverTimestamp, Timestamp
 };
 

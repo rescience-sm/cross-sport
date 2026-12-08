@@ -3,7 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0d1117">
     <title>Crossport Delnice | Fitness & CrossFit Web App</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" type="image/png" href="./icons/crosssport-192.png">
+    <link rel="apple-touch-icon" href="./icons/crosssport-192.png">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter & Montserrat -->
@@ -98,6 +102,26 @@
             color: #b8f227;
             text-decoration: underline;
         }
+
+        [data-install-app] {
+            flex-shrink: 0;
+            padding: .375rem .625rem;
+            border: 1px solid #536629;
+            border-radius: .625rem;
+            color: #b8f227;
+            font-size: .75rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        [data-install-app]:hover { background-color: #b8f22716; }
+        [data-install-app]:disabled { opacity: .6; cursor: wait; }
+        .pwa-install-icon { display: none; }
+        @media (max-width: 420px) {
+            .pwa-install-icon { display: block; }
+            .pwa-install-label { display: none; }
+        }
+        @media (max-width: 376px) { .topbar-mobile-brand { display: none; } }
+        #pwa-install-help::backdrop { background: #000a; }
     </style>
 </head>
 <body class="antialiased selection:bg-brand-lime selection:text-black">
@@ -236,6 +260,7 @@
             <button type="button" id="pending-logout" onclick="logoutUser()" class="hidden mt-4 px-3 py-2 rounded-xl bg-brand-dark border border-brand-border text-white text-xs cursor-pointer disabled:opacity-50">Odjavi se</button>
             <div class="mt-6 pt-4 border-t border-brand-border/60 flex items-center justify-between text-[11px] text-brand-muted">
                 <span>Delnice • Gorski kotar</span>
+                <button type="button" data-install-app hidden>Instaliraj</button>
             </div>
         </div>
     </div>
@@ -355,7 +380,7 @@
                     <button onclick="toggleMobileSidebar()" class="p-2 rounded-xl bg-brand-card border border-brand-border text-white">
                         <i data-lucide="menu" class="w-5 h-5"></i>
                     </button>
-                    <span class="font-display font-black italic text-base text-white">CROSS<span class="text-brand-lime">SPORT</span></span>
+                    <span class="topbar-mobile-brand font-display font-black italic text-xs sm:text-base text-white">CROSS<span class="text-brand-lime">SPORT</span></span>
                 </div>
 
                 <!-- Gornji tabovi za brzu navigaciju (Desktop) -->
@@ -383,7 +408,14 @@
                 </nav>
 
                 <!-- Desna strana topbara: Obavijesti i Korisnički profil -->
-                <div class="flex items-center gap-4">
+                <div class="flex items-center gap-2 sm:gap-4">
+                    <button type="button" data-install-app aria-label="Instaliraj" title="Instaliraj CrossSport" hidden>
+                        <span class="pwa-install-label">Instaliraj</span>
+                        <svg class="pwa-install-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/>
+                        </svg>
+                    </button>
                     <!-- Zvono obavijesti -->
                     <button onclick="openInboxModal()" aria-label="Obavijesti"
                             class="relative p-2 rounded-xl text-gray-300 hover:bg-brand-card hover:text-white transition cursor-pointer">
@@ -1459,6 +1491,16 @@
                 </div>
             </div>
 
+            <form id="mh-role-form" class="hidden flex flex-wrap items-end gap-2 p-3.5 rounded-2xl bg-brand-dark border border-brand-border/70 mb-4">
+                <label class="text-xs text-brand-muted">Uloga člana
+                    <select id="mh-role" class="block mt-1 px-3 py-2 rounded-xl bg-brand-card border border-brand-border text-white text-xs">
+                        <option value="member">Član</option>
+                        <option value="admin">Administrator</option>
+                    </select>
+                </label>
+                <button id="mh-admin-btn" type="submit" class="px-3 py-2 rounded-xl bg-brand-dark border border-brand-border text-white text-xs cursor-pointer disabled:opacity-50">Spremi ulogu</button>
+            </form>
+
             <div class="p-3.5 rounded-2xl bg-brand-dark border border-brand-border/70 mb-4 space-y-3">
                 <div class="text-sm font-bold text-brand-lime" id="mh-validity"></div>
                 <form id="mh-payment-form" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -1475,7 +1517,6 @@
                 <div class="flex flex-wrap items-center gap-2">
                     <button id="mh-pay-btn" type="submit" form="mh-payment-form" class="px-4 py-2 rounded-xl bg-brand-lime text-black font-bold text-xs cursor-pointer disabled:opacity-50">Evidentiraj uplatu</button>
                     <button id="mh-undo-btn" type="button" onclick="recordPayment(this, true)" class="px-3 py-2 rounded-xl bg-brand-dark border border-brand-border text-white text-xs cursor-pointer disabled:opacity-50">Poništi zadnju uplatu</button>
-                    <button id="mh-admin-btn" type="button" onclick="grantAdmin(this)" class="px-3 py-2 rounded-xl bg-brand-dark border border-brand-border text-white text-xs cursor-pointer">Dodijeli ulogu admina</button>
                 </div>
                 <div class="text-xs text-brand-muted">Nadolazeće rezervacije <span id="mh-bookings" class="text-white"></span></div>
             </div>
@@ -1585,6 +1626,16 @@
         </div>
     </div>
 
+    <dialog id="pwa-install-help" aria-labelledby="pwa-install-title"
+            class="w-[calc(100%-2rem)] max-w-sm rounded-2xl border border-brand-border bg-brand-card p-5 text-white">
+        <h2 id="pwa-install-title" class="text-base font-bold">Instaliraj CrossSport</h2>
+        <p id="pwa-install-instructions" class="mt-2 text-sm text-brand-muted"></p>
+        <form method="dialog" class="mt-4 flex justify-end">
+            <button type="submit" class="px-3 py-2 rounded-xl bg-brand-lime text-black font-bold text-xs">U redu</button>
+        </form>
+    </dialog>
+
+    <script defer src="./pwa.js"></script>
     <script type="module" src="./app.js"></script>
 </body>
 </html>
