@@ -1,0 +1,155 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+    function owner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+    function myProfile() {
+      return get(/databases/$(database)/documents/members/$(request.auth.uid)).data;
+    }
+    function admin() {
+      return signedIn() && myProfile().role == 'admin';
+    }
+    function approved() {
+      return signedIn() && (myProfile().approved == true || myProfile().role == 'admin');
+    }
+    function text(value, maxLength) {
+      return value is string && value.size() > 0 && value.size() <= maxLength;
+    }
+    function newMember(data) {
+      return data.keys().hasOnly([
+          'name', 'email', 'phone', 'address', 'oib', 'birth', 'role', 'approved', 'package', 'price', 'createdAt'
+        ])
+        && text(data.name, 120) && data.email == request.auth.token.email
+        && text(data.phone, 40) && text(data.address, 250)
+        && data.oib is string && data.oib.matches('^[0-9]{11}$')
+        && data.birth is string && data.birth.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && data.role == 'member' && data.approved == false
+        && data.package == 'Grupni treninzi' && data.price == 35 && data.createdAt == request.time;
+    }
+
+    match /members/{uid} {
+      allow get: if owner(uid) || admin();
+      allow list: if admin();
+      allow create: if owner(uid) && newMember(request.resource.data);
+      allow update: if admin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+        'approved', 'name', 'phone', 'address', 'oib', 'birth', 'note', 'package', 'price', 'payments', 'plan', 'role'
+      ]) && (request.resource.data.role == resource.data.role
+        || (resource.data.role == 'member' && request.resource.data.role == 'admin' && request.resource.data.approved == true));
+    }
+
+    match /groups/{groupId} {
+      allow read: if approved();
+      allow create, update: if admin() && request.resource.data.keys().hasOnly(['name', 'category', 'trainer'])
+        && text(request.resource.data.name, 80) && text(request.resource.data.trainer, 80)
+        && request.resource.data.category in ['CrossFit', 'Snaga', 'HIIT', 'Mobilnost', 'Funkcionalni'];
+    }
+
+    function sessionPath(session) {
+      return /databases/$(database)/documents/sessions/$(session);
+    }
+    function bookingKey(session, uid) {
+      return session + '_' + uid;
+    }
+    function bookingPath(session) {
+      let key = bookingKey(session, request.auth.uid);
+      return /databases/$(database)/documents/bookings/$(key);
+    }
+    function openSession(data) {
+      return data.cancelled == false && data.start > request.time;
+    }
+    function validSession(data) {
+      return data.keys().hasOnly(['group', 'start', 'hall', 'minutes', 'capacity', 'booked', 'cancelled'])
+        && text(data.group, 100) && exists(/databases/$(database)/documents/groups/$(data.group))
+        && data.start is timestamp && text(data.hall, 80) && data.cancelled is bool
+        && data.minutes is int && data.minutes >= 5 && data.minutes <= 300
+        && data.capacity is int && data.capacity >= 1 && data.capacity <= 100
+        && data.booked is int && data.booked >= 0 && data.booked <= data.capacity;
+    }
+    function bookingCountUpdate(session) {
+      let path = bookingPath(session);
+      let after = request.resource.data;
+      let before = resource.data;
+      return after.diff(before).affectedKeys().hasOnly(['booked']) && after.booked is int
+        && openSession(before) && after.booked >= 0 && after.booked <= before.capacity
+        && ((!exists(path) && existsAfter(path) && after.booked == before.booked + 1)
+          || (exists(path) && !existsAfter(path) && after.booked == before.booked - 1));
+    }
+
+    match /sessions/{session} {
+      allow read: if approved();
+      allow create: if admin() && validSession(request.resource.data)
+        && openSession(request.resource.data) && request.resource.data.booked == 0;
+      allow update: if (admin() && validSession(request.resource.data)
+        && request.resource.data.booked == resource.data.booked
+        && (resource.data.booked == 0 || !request.resource.data.diff(resource.data).affectedKeys().hasAny(['start', 'group'])))
+        || (approved() && bookingCountUpdate(session));
+    }
+
+    function changesBookingCount(session, change) {
+      let path = sessionPath(session);
+      let before = get(path).data;
+      return openSession(before) && getAfter(path).data.booked == before.booked + change;
+    }
+
+    match /bookings/{key} {
+      allow read: if admin() || (approved() && resource.data.uid == request.auth.uid);
+      allow get: if approved() && key.matches('^[A-Za-z0-9]+_' + request.auth.uid + '$');
+      allow create: if approved()
+        && request.resource.data.keys().hasOnly(['uid', 'session'])
+        && request.resource.data.uid == request.auth.uid && text(request.resource.data.session, 100)
+        && key == bookingKey(request.resource.data.session, request.auth.uid)
+        && changesBookingCount(request.resource.data.session, 1);
+      allow delete: if approved() && resource.data.uid == request.auth.uid
+        && key == bookingKey(resource.data.session, request.auth.uid)
+        && changesBookingCount(resource.data.session, -1);
+    }
+
+    function validMessage(data) {
+      return text(data.subject, 200) && text(data.body, 10000)
+        && data.from == request.auth.uid && data.createdAt == request.time;
+    }
+
+    match /notifications/{id} {
+      allow read: if admin() || (approved() &&
+        (resource.data.broadcast == true || request.auth.uid in resource.data.recipients));
+      allow create: if admin() && validMessage(request.resource.data)
+        && request.resource.data.keys().hasOnly(['subject', 'body', 'from', 'createdAt', 'broadcast', 'recipients'])
+        && request.resource.data.broadcast is bool && request.resource.data.recipients is list
+        && (request.resource.data.broadcast
+          ? request.resource.data.recipients.size() == 0
+          : request.resource.data.recipients.size() > 0 && request.resource.data.recipients.size() <= 500);
+    }
+
+    match /contacts/{id} {
+      allow read: if admin() || (approved() && resource.data.from == request.auth.uid);
+      allow create: if approved() && validMessage(request.resource.data)
+        && request.resource.data.keys().hasOnly(['subject', 'body', 'from', 'createdAt']);
+    }
+
+    match /personal/{uid} {
+      allow read: if admin() || (owner(uid) && approved());
+      allow create, update: if owner(uid) && approved()
+        && request.resource.data.keys().hasOnly(['stats', 'goals', 'read', 'squatHistory'])
+        && request.resource.data.get('stats', []) is list && request.resource.data.get('stats', []).size() <= 3
+        && request.resource.data.get('squatHistory', []) is list && request.resource.data.get('squatHistory', []).size() <= 12
+        && request.resource.data.get('goals', []) is list && request.resource.data.get('goals', []).size() <= 20
+        && request.resource.data.get('read', {}) is map;
+    }
+
+    match /settings/{setting} {
+      allow list: if admin();
+      allow get: if approved() && setting == 'gym';
+      allow create, update: if admin() && setting == 'gym'
+        && request.resource.data.keys().hasOnly(['count', 'capacity', 'updatedAt'])
+        && request.resource.data.count is int && request.resource.data.count >= 0
+        && request.resource.data.capacity is int && request.resource.data.capacity >= 1
+        && request.resource.data.capacity <= 500 && request.resource.data.count <= request.resource.data.capacity
+        && request.resource.data.updatedAt == request.time;
+    }
+  }
+}
+
